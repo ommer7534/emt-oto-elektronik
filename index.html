@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EMT Oto Elektronik Beyin Tamir - Araç elektronik sistemlerinde profesyonel arıza tespiti, onarım ve yazılım hizmetleri. Maltepe/İstanbul. ECU, ABS, EPS, TCM tamiri.">
+    <meta name="keywords" content="oto elektronik, beyin tamir, ECU tamiri, ABS tamiri, EPS direksiyon, TCM şanzıman, airbag tamiri, Maltepe, İstanbul">
+    <title>EMT Oto Elektronik | Beyin Tamir & Programlama — Maltepe, İstanbul</title>
+    <style>
+        /* ─── Reset & Custom Properties ─── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy:        #080c18;
+            --dark:        #0e1220;
+            --card-bg:     #131829;
+            --card-border: #1c2338;
+            --accent:      #f97316;
+            --accent-dim:  rgba(249, 115, 22, 0.12);
+            --accent-glow: rgba(249, 115, 22, 0.4);
+            --text:        #dde4f0;
+            --muted:       #8896b3;
+            --white:       #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--navy);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* ─── HEADER ─── */
+        #header {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 900;
+            background: rgba(8, 12, 24, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            transition: box-shadow .3s;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        /* Logo */
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+
+        .logo-badge {
+            width: 46px; height: 46px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; font-weight: 900; color: #fff;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 16px var(--accent-glow);
+            flex-shrink: 0;
+        }
+
+        .logo-txt { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-name { font-size: 19px; font-weight: 800; color: var(--white); letter-spacing: .5px; }
+        .logo-sub  { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 2.5px; text-transform: uppercase; }
+
+        /* Desktop Nav */
+        nav { display: flex; align-items: center; gap: 4px; }
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px; font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 8px;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+        nav a:hover { color: var(--white); background: var(--accent-dim); }
+
+        /* Phones */
+        .header-phones { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+        .header-phones a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 13px; font-weight: 700; letter-spacing: .4px;
+            transition: opacity .2s;
+        }
+        .header-phones a:hover { opacity: .75; }
+
+        /* Hamburger */
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+        .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all .3s; display: block; }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Mobile Nav */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 68px; left: 0; right: 0;
+            background: rgba(8, 12, 24, .98);
+            border-bottom: 1px solid var(--card-border);
+            padding: 16px;
+            z-index: 899;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 15px; font-weight: 500;
+            padding: 11px 16px;
+            border-radius: 8px;
+            transition: all .2s;
+        }
+        .mobile-menu a:hover { background: var(--accent-dim); color: var(--accent); }
+        .mobile-menu .tel-link { color: var(--accent) !important; font-weight: 700; }
+
+        /* ─── HERO ─── */
+        #hero {
+            min-height: 100vh;
+            padding-top: 68px;
+            background:
+                radial-gradient(ellipse 60% 70% at 10% 60%, rgba(249,115,22,.07) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 60% at 85% 15%, rgba(96,165,250,.04) 0%, transparent 45%),
+                linear-gradient(160deg, #080c18 0%, #0e1422 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-dots {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(249,115,22,.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(249,115,22,.04) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        .hero-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 88px 24px;
+            position: relative; z-index: 1;
+        }
+
+        .pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(249,115,22,.25);
+            border-radius: 100px;
+            padding: 5px 16px;
+            font-size: 12px; font-weight: 700; color: var(--accent);
+            letter-spacing: .8px; text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+        .pill-dot {
+            width: 6px; height: 6px;
+            background: var(--accent); border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.6)} }
+
+        .hero-title {
+            font-size: clamp(38px, 5.5vw, 72px);
+            font-weight: 900;
+            line-height: 1.06;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+        .hero-title .hl { color: var(--accent); display: block; }
+
+        .hero-slogan {
+            font-size: clamp(17px, 2.2vw, 24px);
+            font-weight: 700;
+            color: var(--text);
+            font-style: italic;
+            opacity: .85;
+            margin-bottom: 22px;
+            border-left: 3px solid var(--accent);
+            padding-left: 16px;
+            max-width: 620px;
+        }
+
+        .hero-desc {
+            font-size: 16px; color: var(--muted);
+            max-width: 540px; line-height: 1.75;
+            margin-bottom: 42px;
+        }
+
+        .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+        .btn-cta {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: var(--accent); color: #fff;
+            text-decoration: none;
+            font-size: 15px; font-weight: 700;
+            padding: 14px 28px; border-radius: 10px;
+            box-shadow: 0 6px 28px var(--accent-glow);
+            transition: all .25s;
+        }
+        .btn-cta:hover { background: #ea6d10; transform: translateY(-2px); box-shadow: 0 10px 38px var(--accent-glow); }
+
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: transparent; color: var(--text);
+            text-decoration: none;
+            font-size: 15px; font-weight: 600;
+            padding: 14px 28px; border-radius: 10px;
+            border: 1px solid var(--card-border);
+            transition: all .25s;
+        }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+        /* ─── STATS BAR ─── */
+        .stats-bar {
+            background: var(--card-bg);
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+        .stats-row {
+            max-width: 1200px; margin: 0 auto; padding: 0 24px;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+        }
+        .stat {
+            padding: 26px 16px; text-align: center;
+            border-right: 1px solid var(--card-border);
+        }
+        .stat:last-child { border-right: none; }
+        .stat-n {
+            font-size: 34px; font-weight: 900; color: var(--accent);
+            line-height: 1; margin-bottom: 5px;
+        }
+        .stat-l { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+        /* ─── SHARED SECTION STYLES ─── */
+        .section { padding: 92px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        .sec-tag {
+            display: inline-block;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-size: 11px; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 13px; border-radius: 100px;
+            margin-bottom: 14px;
+        }
+        .sec-title {
+            font-size: clamp(26px, 3.8vw, 44px);
+            font-weight: 800; color: var(--white);
+            line-height: 1.18; margin-bottom: 14px;
+        }
+        .sec-desc { font-size: 16px; color: var(--muted); max-width: 560px; line-height: 1.75; }
+        .sec-head { margin-bottom: 56px; }
+
+        /* ─── SERVICES ─── */
+        #hizmetler { background: var(--dark); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .svc-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 26px;
+            position: relative; overflow: hidden;
+            transition: all .3s;
+        }
+        .svc-card::after {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: var(--accent);
+            transform: scaleX(0); transform-origin: left;
+            transition: transform .3s;
+        }
+        .svc-card:hover { border-color: rgba(249,115,22,.3); transform: translateY(-5px); box-shadow: 0 20px 56px rgba(0,0,0,.45); }
+        .svc-card:hover::after { transform: scaleX(1); }
+
+        .svc-icon {
+            width: 50px; height: 50px;
+            background: var(--accent-dim); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 23px; margin-bottom: 16px;
+        }
+        .svc-name { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 9px; }
+        .svc-text { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+        /* ─── ABOUT ─── */
+        #hakkimizda { background: var(--navy); }
+
+        .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+
+        .about-body p { font-size: 15.5px; color: var(--muted); line-height: 1.8; margin-bottom: 18px; }
+        .about-body p:last-child { margin-bottom: 0; }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+        .tag {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            color: var(--muted); font-size: 12.5px; font-weight: 500;
+            padding: 5px 13px; border-radius: 100px;
+            transition: all .2s; cursor: default;
+        }
+        .tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+        .why-list { display: flex; flex-direction: column; gap: 14px; }
+
+        .why-item {
+            display: flex; align-items: flex-start; gap: 14px;
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 12px; padding: 20px 22px;
+            transition: all .3s;
+        }
+        .why-item:hover { border-color: rgba(249,115,22,.3); }
+
+        .why-ico {
+            width: 42px; height: 42px; flex-shrink: 0;
+            background: var(--accent-dim); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 18px;
+        }
+        .why-content h4 { font-size: 14.5px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+        .why-content p  { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
+
+        /* ─── CONTACT ─── */
+        #iletisim { background: var(--dark); }
+
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 36px; align-items: start; }
+
+        .info-stack { display: flex; flex-direction: column; gap: 14px; }
+
+        .info-card {
+            display: flex; align-items: flex-start; gap: 14px;
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 13px; padding: 20px;
+            transition: border-color .25s;
+        }
+        .info-card:hover { border-color: rgba(249,115,22,.3); }
+
+        .info-ico {
+            width: 42px; height: 42px; flex-shrink: 0;
+            background: var(--accent-dim); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        .info-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+        .info-val { font-size: 15.5px; font-weight: 700; color: var(--white); text-decoration: none; transition: color .2s; line-height: 1.5; }
+        .info-val.phone { color: var(--accent); font-size: 18px; }
+        .info-val:hover { color: var(--accent); }
+
+        .btn-wa {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background: #25d366; color: #fff;
+            text-decoration: none;
+            font-size: 15px; font-weight: 700;
+            padding: 15px 26px; border-radius: 12px;
+            box-shadow: 0 6px 28px rgba(37,211,102,.3);
+            transition: all .3s;
+        }
+        .btn-wa:hover { background: #1cbf5a; transform: translateY(-2px); box-shadow: 0 10px 36px rgba(37,211,102,.45); }
+
+        .map-box {
+            border-radius: 16px; overflow: hidden;
+            border: 1px solid var(--card-border);
+            height: 440px;
+        }
+        .map-box iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #050710;
+            border-top: 1px solid var(--card-border);
+            padding: 52px 0 28px;
+        }
+        .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+
+        .footer-about .logo { margin-bottom: 14px; display: inline-flex; }
+        .footer-about p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 290px; }
+
+        .footer-col h5 { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 14px; letter-spacing: .3px; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 13.5px; transition: color .2s; }
+        .footer-col ul li a:hover { color: var(--accent); }
+
+        .footer-bot {
+            border-top: 1px solid var(--card-border);
+            padding-top: 22px;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+        }
+        .footer-bot p { font-size: 12.5px; color: var(--muted); }
+        .footer-bot span { color: var(--accent); }
+
+        /* ─── WHATSAPP FLOAT ─── */
+        .wa-float {
+            position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+            width: 56px; height: 56px;
+            background: #25d366; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 6px 28px rgba(37,211,102,.55);
+            text-decoration: none;
+            animation: wa-bob 3.5s ease-in-out infinite;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .wa-float:hover { transform: scale(1.12) !important; animation-play-state: paused; box-shadow: 0 10px 40px rgba(37,211,102,.7); }
+        @keyframes wa-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+        .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+
+        .wa-float::before {
+            content: 'WhatsApp ile Yazın';
+            position: absolute; right: 64px;
+            background: var(--dark); color: var(--white);
+            font-size: 12.5px; font-weight: 600;
+            white-space: nowrap; padding: 7px 13px;
+            border-radius: 8px; border: 1px solid var(--card-border);
+            opacity: 0; pointer-events: none;
+            transition: opacity .25s;
+        }
+        .wa-float:hover::before { opacity: 1; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .about-wrap    { grid-template-columns: 1fr; gap: 40px; }
+            .contact-wrap  { grid-template-columns: 1fr; }
+            .map-box       { height: 320px; }
+            .footer-grid   { grid-template-columns: 1fr 1fr; }
+            .footer-about  { grid-column: span 2; }
+        }
+
+        @media (max-width: 768px) {
+            nav, .header-phones { display: none; }
+            .hamburger { display: flex; }
+
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .stat { border-bottom: 1px solid var(--card-border); }
+            .stat:nth-child(2)  { border-right: none; }
+            .stat:nth-child(3)  { border-bottom: none; }
+            .stat:nth-child(4)  { border-right: none; border-bottom: none; }
+
+            .services-grid { grid-template-columns: 1fr; }
+            .footer-grid   { grid-template-columns: 1fr; }
+            .footer-about  { grid-column: span 1; }
+
+            .hero-btns { flex-direction: column; }
+            .btn-cta, .btn-ghost { justify-content: center; }
+
+            .section { padding: 64px 0; }
+            .sec-head { margin-bottom: 40px; }
+        }
+
+        @media (max-width: 440px) {
+            .wa-float { bottom: 18px; right: 18px; }
+            .wa-float::before { display: none; }
+            .footer-bot { flex-direction: column; text-align: center; }
+        }
+
+        /* ─── FADE-IN ANIMATION ─── */
+        .fade { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
+        .fade.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header id="header">
+    <div class="header-inner">
+
+        <a href="#" class="logo" aria-label="EMT Oto Elektronik Ana Sayfa">
+            <div class="logo-badge">EMT</div>
+            <div class="logo-txt">
+                <span class="logo-name">EMT</span>
+                <span class="logo-sub">Oto Elektronik</span>
+            </div>
+        </a>
+
+        <nav aria-label="Ana Navigasyon">
+            <a href="#hero">Ana Sayfa</a>
+            <a href="#hizmetler">Hizmetler</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+
+        <div class="header-phones">
+            <a href="tel:05324265568">📞 0532 426 55 68</a>
+            <a href="tel:05472614747">📞 0547 261 47 47</a>
+        </div>
+
+        <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobil Navigasyon">
+    <a href="#hero"       onclick="closeMenu()">🏠 Ana Sayfa</a>
+    <a href="#hizmetler"  onclick="closeMenu()">🔧 Hizmetler</a>
+    <a href="#hakkimizda" onclick="closeMenu()">ℹ️ Hakkımızda</a>
+    <a href="#iletisim"   onclick="closeMenu()">📍 İletişim</a>
+    <a href="tel:05324265568" onclick="closeMenu()" class="tel-link">📞 0532 426 55 68</a>
+    <a href="tel:05472614747" onclick="closeMenu()" class="tel-link">📞 0547 261 47 47</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+    <div class="hero-dots" aria-hidden="true"></div>
+    <div class="hero-inner">
+        <div class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Maltepe, İstanbul — Profesyonel Oto Elektronik
+        </div>
+        <h1 class="hero-title">
+            EMT Oto Elektronik
+            <span class="hl">Beyin Tamir</span>
+        </h1>
+        <p class="hero-slogan">
+            "Yapılmayan İşi Yaparız,<br>Çözülmeyen Arızayı Çözeriz."
+        </p>
+        <p class="hero-desc">
+            Binek ve hafif ticari araçların tüm elektronik sistemlerinde profesyonel arıza tespiti, onarım ve yazılım hizmetleri. ECU, ABS, EPS, TCM ve daha fazlası için tek adres.
+        </p>
+        <div class="hero-btns">
+            <a href="tel:05324265568" class="btn-cta">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 13 19.79 19.79 0 01.55 4.27a2 2 0 012-2.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006 6l.91-.91a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                Hemen Arayın
+            </a>
+            <a href="#hizmetler" class="btn-ghost">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                Hizmetleri Keşfet
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ STATS BAR ═══════════ -->
+<div class="stats-bar" role="region" aria-label="İstatistikler">
+    <div class="stats-row">
+        <div class="stat fade">
+            <div class="stat-n">15+</div>
+            <div class="stat-l">Yıllık Deneyim</div>
+        </div>
+        <div class="stat fade">
+            <div class="stat-n">5000+</div>
+            <div class="stat-l">Çözülen Arıza</div>
+        </div>
+        <div class="stat fade">
+            <div class="stat-n">15</div>
+            <div class="stat-l">Hizmet Çeşidi</div>
+        </div>
+        <div class="stat fade">
+            <div class="stat-n">%100</div>
+            <div class="stat-l">Müşteri Memnuniyeti</div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════ HİZMETLER ═══════════ -->
+<section id="hizmetler" class="section">
+    <div class="container">
+        <header class="sec-head">
+            <div class="sec-tag">Hizmetlerimiz</div>
+            <h2 class="sec-title">Tüm Araç Elektroniği<br>Tek Adreste</h2>
+            <p class="sec-desc">Aracınızın her elektronik sistemine profesyonel çözüm sunuyoruz. Gelişmiş teşhis ekipmanları, uzman ekip ve kalıcı onarım garantisi.</p>
+        </header>
+
+        <div class="services-grid">
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">⚙️</div>
+                <h3 class="svc-name">Motor Beyni (ECU) Tamiri ve Programlama</h3>
+                <p class="svc-text">Motor kontrol ünitelerinin profesyonel arıza tespiti, onarımı ve yazılım programlama hizmetleri. Tüm marka ve model araçlar için kalıcı çözüm.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">🛞</div>
+                <h3 class="svc-name">ABS / EBD / ESP Beyni Tamiri</h3>
+                <p class="svc-text">Fren güvenlik sistemleri elektronik kontrol ünitelerinin tamiri ve kodlaması. Güvenli sürüş için kalıcı onarım.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">🔄</div>
+                <h3 class="svc-name">Elektrikli Direksiyon Beyni (EPS) Tamiri</h3>
+                <p class="svc-text">Elektrik destekli direksiyon sistemleri beyin arızalarının tespiti ve onarımı. Sürüş konforunuzu geri kazanın.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">🔧</div>
+                <h3 class="svc-name">Şanzıman Beyni (TCM) Tamiri ve Kodlama</h3>
+                <p class="svc-text">Otomatik şanzıman kontrol modüllerinin tamiri, kodlama ve programlama işlemleri. Sorunsuz vites değişimi için uzman çözüm.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">🖥️</div>
+                <h3 class="svc-name">BCM ve BSI Modül Tamiri</h3>
+                <p class="svc-text">Karoser kontrol modülleri ve entegre sistem arabirimlerinin arıza tespiti ve komple onarımı.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">📊</div>
+                <h3 class="svc-name">Gösterge Paneli Onarımı</h3>
+                <p class="svc-text">Araç enstrüman paneli arızalarının tespiti, onarımı ve piksel / ekran sorunlarının tamamen giderilmesi.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">🛡️</div>
+                <h3 class="svc-name">Airbag Beyni Tamiri ve Kaza Kaydı Silme</h3>
+                <p class="svc-text">Hava yastığı kontrol ünitesi tamiri ve kaza kayıtlarının silinmesi. Güvenlik sistemleriniz güvende.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">🔍</div>
+                <h3 class="svc-name">Elektronik Arıza Tespiti</h3>
+                <p class="svc-text">Gelişmiş teşhis ekipmanları ile tüm araç sistemlerinde kapsamlı hata okuma, analiz ve raporlama.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">🌐</div>
+                <h3 class="svc-name">CAN-BUS Haberleşme Arızaları</h3>
+                <p class="svc-text">Araç içi iletişim ağı arızalarının tespiti ve giderilmesi. Modüller arası sinyal ve haberleşme sorunları.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">✨</div>
+                <h3 class="svc-name">Gizli Özellik Aktivasyonları</h3>
+                <p class="svc-text">Aracınızda fabrikadan gizlenmiş özelliklerin aktivasyonu. Konfor ve güvenlik özelliklerinizi açığa çıkarın.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">🔌</div>
+                <h3 class="svc-name">Retrofit Uygulamaları</h3>
+                <p class="svc-text">Araçlara sonradan donanım ekleme ve yazılım uyumlandırma. OEM kalitesinde entegrasyon ve kodlama.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">💻</div>
+                <h3 class="svc-name">Modül Kodlama ve Programlama İşlemleri</h3>
+                <p class="svc-text">Yeni veya ikinci el modüllerin araca kodlanması, programlanması ve yazılım güncellemeleri.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">🗝️</div>
+                <h3 class="svc-name">Anahtar ve Immobilizer Çözümleri</h3>
+                <p class="svc-text">Araç anahtarı programlama ve immobilizer (çalınma önleme) sistemlerinde kapsamlı çözümler.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">💨</div>
+                <h3 class="svc-name">DPF, EGR ve AdBlue Sistem Arızaları</h3>
+                <p class="svc-text">Egzoz arıtma ve emisyon sistemi arızalarının tespiti ve çözümü. Motor performansını ve yakıt ekonomisini koruyun.</p>
+            </article>
+
+            <article class="svc-card fade">
+                <div class="svc-icon" aria-hidden="true">⚡</div>
+                <h3 class="svc-name">Elektrikli ve Hibrit Araç Elektroniği</h3>
+                <p class="svc-text">Elektrikli ve hibrit araçların güç elektroniği, BMS ve yüksek voltaj sistem elektronik servis hizmetleri.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ HAKKIMIZDA ═══════════ -->
+<section id="hakkimizda" class="section">
+    <div class="container">
+        <div class="about-wrap">
+
+            <div>
+                <div class="sec-tag">Hakkımızda</div>
+                <h2 class="sec-title">EMT Oto Elektronik<br>Beyin Tamir</h2>
+
+                <div class="about-body">
+                    <p>EMT Oto Elektronik olarak binek ve hafif ticari araçların elektronik sistemlerinde profesyonel arıza tespiti, onarım ve yazılım hizmetleri sunmaktayız. Yılların tecrübesi ve gelişmiş teşhis ekipmanlarımız ile araçlarda çözülemeyen elektronik arızalara kalıcı çözümler üretiyoruz.</p>
+                    <p>Motor kontrol üniteleri (ECU), ABS/EBD/ESP fren sistemleri beyinleri, elektrik destekli direksiyon sistemleri (EPS), şanzıman beyinleri (TCM), BCM ve BSI modülleri, gösterge panelleri, airbag üniteleri ve diğer elektronik kontrol modüllerinin arıza tespiti, tamiri ve programlanması konularında uzman ekibimizle hizmetinizdeyiz.</p>
+                    <p>Retrofit uygulamaları, gizli özellik aktivasyonları, modül kodlama ve yazılım güncellemeleri konularında da kapsamlı çözümler sunuyoruz.</p>
+                </div>
+
+                <div class="tags" role="list" aria-label="Uzmanlık Alanları">
+                    <span class="tag" role="listitem">ECU Tamiri</span>
+                    <span class="tag" role="listitem">ABS / EBD / ESP</span>
+                    <span class="tag" role="listitem">EPS Direksiyon</span>
+                    <span class="tag" role="listitem">TCM Şanzıman</span>
+                    <span class="tag" role="listitem">BCM / BSI</span>
+                    <span class="tag" role="listitem">Airbag Tamiri</span>
+                    <span class="tag" role="listitem">CAN-BUS</span>
+                    <span class="tag" role="listitem">Retrofit</span>
+                    <span class="tag" role="listitem">Immobilizer</span>
+                    <span class="tag" role="listitem">DPF / EGR</span>
+                    <span class="tag" role="listitem">Hibrit Araçlar</span>
+                    <span class="tag" role="listitem">Gösterge Paneli</span>
+                </div>
+            </div>
+
+            <div class="why-list">
+                <div class="why-item fade">
+                    <div class="why-ico" aria-hidden="true">🏆</div>
+                    <div class="why-content">
+                        <h4>Deneyimli Uzman Ekip</h4>
+                        <p>15 yılı aşkın sektör deneyimiyle eğitimli, sertifikalı teknisyenler. Her marka ve modelde güvenilir hizmet.</p>
+                    </div>
+                </div>
+                <div class="why-item fade">
+                    <div class="why-ico" aria-hidden="true">🔬</div>
+                    <div class="why-content">
+                        <h4>Gelişmiş Teşhis Ekipmanları</h4>
+                        <p>En güncel diagnostik cihazlar ile hassas arıza tespiti. Kesin teşhis, isabetli onarım.</p>
+                    </div>
+                </div>
+                <div class="why-item fade">
+                    <div class="why-ico" aria-hidden="true">✅</div>
+                    <div class="why-content">
+                        <h4>Kalıcı ve Garantili Çözümler</h4>
+                        <p>Geçici yama değil, köklü ve kalıcı elektronik çözümler. İşimizin arkasındayız.</p>
+                    </div>
+                </div>
+                <div class="why-item fade">
+                    <div class="why-ico" aria-hidden="true">🚗</div>
+                    <div class="why-content">
+                        <h4>Her Marka ve Modele Hizmet</h4>
+                        <p>Binek ve hafif ticari araçların tamamında kapsamlı elektronik servis desteği.</p>
+                    </div>
+                </div>
+                <div class="why-item fade">
+                    <div class="why-ico" aria-hidden="true">💬</div>
+                    <div class="why-content">
+                        <h4>Şeffaf Fiyatlandırma</h4>
+                        <p>Önceden bilgilendirme, sürpriz ücret yok. Güvene dayalı, dürüst hizmet anlayışı.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ İLETİŞİM ═══════════ -->
+<section id="iletisim" class="section">
+    <div class="container">
+        <header class="sec-head">
+            <div class="sec-tag">İletişim</div>
+            <h2 class="sec-title">Bize Ulaşın</h2>
+            <p class="sec-desc">Aracınızın elektronik sorunları için hemen iletişime geçin. Ücretsiz ön değerlendirme yapıyoruz.</p>
+        </header>
+
+        <div class="contact-wrap">
+
+            <div class="info-stack">
+
+                <div class="info-card fade">
+                    <div class="info-ico" aria-hidden="true">📞</div>
+                    <div>
+                        <div class="info-label">Telefon 1</div>
+                        <a href="tel:05324265568" class="info-val phone">0532 426 55 68</a>
+                    </div>
+                </div>
+
+                <div class="info-card fade">
+                    <div class="info-ico" aria-hidden="true">📞</div>
+                    <div>
+                        <div class="info-label">Telefon 2</div>
+                        <a href="tel:05472614747" class="info-val phone">0547 261 47 47</a>
+                    </div>
+                </div>
+
+                <div class="info-card fade">
+                    <div class="info-ico" aria-hidden="true">📍</div>
+                    <div>
+                        <div class="info-label">Adres</div>
+                        <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14cac50f0e99b6e3:0xb69e1baa5eeca145"
+                           target="_blank" rel="noopener noreferrer"
+                           class="info-val" style="font-size:14.5px; line-height:1.6; display:block;">
+                            Cevizli, Sanayiciler Cd No:6,<br>34846 Maltepe / İstanbul
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-card fade">
+                    <div class="info-ico" aria-hidden="true">🕐</div>
+                    <div>
+                        <div class="info-label">Çalışma Saatleri</div>
+                        <div class="info-val" style="font-size:14.5px; line-height:1.6; font-weight:600;">
+                            Hafta İçi: 08:30 – 18:30<br>
+                            <span style="color:var(--muted); font-size:13px; font-weight:500;">Cumartesi: 09:00 – 16:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/905324265568?text=Merhaba%2C%20ara%C3%A7%20elektronik%20ar%C4%B1zas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-wa"
+                   aria-label="WhatsApp ile iletişim kur">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                        <path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.528 5.845L.057 23.886a.5.5 0 00.606.63l6.208-1.629A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.661-.497-5.186-1.367l-.371-.214-3.844 1.008 1.029-3.746-.228-.375A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+                    </svg>
+                    WhatsApp ile Yazın
+                </a>
+
+            </div>
+
+            <!-- Google Maps Embed -->
+            <div class="map-box">
+                <iframe
+                    src="https://maps.google.com/maps?q=Cevizli+Sanayiciler+Cd+No:6+34846+Maltepe+Istanbul&output=embed&hl=tr&z=16"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="EMT Oto Elektronik Harita Konumu">
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <a href="#" class="logo" aria-label="EMT Oto Elektronik Ana Sayfa">
+                    <div class="logo-badge">EMT</div>
+                    <div class="logo-txt">
+                        <span class="logo-name">EMT</span>
+                        <span class="logo-sub">Oto Elektronik</span>
+                    </div>
+                </a>
+                <p>Yapılmayan işi yapar, çözülemeyen arızayı çözeriz. Maltepe, İstanbul'da profesyonel oto elektronik ve beyin tamir hizmetleri.</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Hızlı Linkler</h5>
+                <ul>
+                    <li><a href="#hero">Ana Sayfa</a></li>
+                    <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Popüler Hizmetler</h5>
+                <ul>
+                    <li><a href="#hizmetler">ECU Tamiri</a></li>
+                    <li><a href="#hizmetler">ABS / EBD / ESP Beyni</a></li>
+                    <li><a href="#hizmetler">EPS Direksiyon Tamiri</a></li>
+                    <li><a href="#hizmetler">Airbag Beyni Tamiri</a></li>
+                    <li><a href="#hizmetler">Modül Kodlama</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bot">
+            <p>&copy; 2025 <span>EMT Oto Elektronik Beyin Tamir</span>. Tüm hakları saklıdır.</p>
+            <p>Cevizli, Sanayiciler Cd No:6, 34846 Maltepe / İstanbul</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════ WHATSAPP FLOATING BUTTON ═══════════ -->
+<a href="https://wa.me/905324265568?text=Merhaba%2C%20ara%C3%A7%20elektronik%20ar%C4%B1zas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+   target="_blank" rel="noopener noreferrer"
+   class="wa-float"
+   aria-label="WhatsApp ile iletişim kur">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.528 5.845L.057 23.886a.5.5 0 00.606.63l6.208-1.629A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.661-.497-5.186-1.367l-.371-.214-3.844 1.008 1.029-3.746-.228-.375A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+</a>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+    /* Hamburger Menu */
+    function toggleMenu() {
+        const menu = document.getElementById('mobileMenu');
+        const ham  = document.getElementById('ham');
+        const open = menu.classList.toggle('open');
+        ham.classList.toggle('open', open);
+        ham.setAttribute('aria-expanded', open);
+    }
+    function closeMenu() {
+        document.getElementById('mobileMenu').classList.remove('open');
+        const ham = document.getElementById('ham');
+        ham.classList.remove('open');
+        ham.setAttribute('aria-expanded', 'false');
+    }
+
+    /* Header shadow on scroll */
+    window.addEventListener('scroll', () => {
+        document.getElementById('header').style.boxShadow =
+            window.scrollY > 40 ? '0 4px 30px rgba(0,0,0,.6)' : 'none';
+    }, { passive: true });
+
+    /* Smooth scroll for hash links */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', e => {
+            const target = document.querySelector(link.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+            window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 68, behavior: 'smooth' });
+        });
+    });
+
+    /* Intersection Observer — fade-in on scroll */
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+    /* Stagger cards */
+    document.querySelectorAll('.svc-card').forEach((card, i) => {
+        card.style.transitionDelay = (i % 3) * 80 + 'ms';
+    });
+</script>
+
+</body>
+</html>
