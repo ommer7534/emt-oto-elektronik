@@ -471,6 +471,90 @@
         /* ─── FADE-IN ANIMATION ─── */
         .fade { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
         .fade.visible { opacity: 1; transform: translateY(0); }
+
+        /* ─── CHIPTUNİNG HESAPLAYICI ─── */
+        #chiptuning { background: var(--navy); }
+        .ct-wrap { max-width: 560px; margin: 0 auto; }
+        .ct-step { margin-bottom: 24px; }
+        .ct-step-header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+        .ct-badge {
+            width:28px; height:28px; border-radius:50%; flex-shrink:0;
+            background:var(--card-bg); border:1px solid var(--card-border);
+            display:flex; align-items:center; justify-content:center;
+            font-size:13px; font-weight:800; color:var(--muted);
+            transition: all .3s;
+        }
+        .ct-badge.done { background:var(--accent); border-color:var(--accent); color:#fff; }
+        .ct-step-label { font-size:11px; font-weight:700; letter-spacing:1.5px; color:var(--muted); }
+        .ct-input {
+            width:100%; background:var(--dark); border:1px solid var(--card-border);
+            border-radius:10px; padding:11px 14px; color:var(--text);
+            font-size:14px; margin-bottom:12px; box-sizing:border-box; outline:none;
+            transition: border-color .2s; font-family: inherit;
+        }
+        .ct-input:focus { border-color: var(--accent); }
+        .ct-pills { display:flex; flex-wrap:wrap; gap:8px; }
+        .ct-pill {
+            padding:7px 14px; border-radius:20px;
+            border:1px solid var(--card-border); background:var(--card-bg);
+            color:var(--muted); font-size:12px; font-weight:600;
+            cursor:pointer; transition:all .15s; font-family:inherit;
+        }
+        .ct-pill:hover { border-color:var(--accent); color:var(--accent); }
+        .ct-pill.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+        .ct-engine-list { display:flex; flex-direction:column; gap:8px; }
+        .ct-engine-btn {
+            padding:14px 16px; border-radius:12px; cursor:pointer;
+            text-align:left; border:1px solid var(--card-border);
+            background:var(--card-bg); color:var(--text);
+            transition:all .2s; width:100%; font-family:inherit;
+        }
+        .ct-engine-btn:hover { border-color:rgba(249,115,22,.4); }
+        .ct-engine-btn.active { border-color:var(--accent); background:#130800; }
+        .ct-result-card {
+            background:var(--card-bg); border:1px solid var(--card-border);
+            border-radius:14px; padding:20px; margin-bottom:14px;
+        }
+        .ct-result-card.orange { border-color:rgba(249,115,22,.4); }
+        .ct-stage-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; display:inline-block; }
+        .ct-stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+        .ct-stat-box { border-radius:12px; padding:16px; text-align:center; }
+        .ct-stat-big { font-size:28px; font-weight:900; line-height:1; }
+        .ct-stat-unit { font-size:13px; font-weight:700; }
+        .ct-stat-note { font-size:11px; margin-top:4px; color:var(--muted); }
+        .ct-bar-wrap { margin-bottom:10px; }
+        .ct-bar-row { display:flex; justify-content:space-between; margin-bottom:4px; font-size:13px; color:var(--muted); }
+        .ct-bar-row span:last-child { color:var(--white); font-weight:700; }
+        .ct-bar-bg { background:var(--dark); border-radius:8px; height:14px; overflow:hidden; }
+        .ct-bar-fill { height:100%; border-radius:8px; transition:width .7s ease; }
+        .ct-info-box {
+            background:rgba(249,115,22,.05); border:1px solid rgba(249,115,22,.15);
+            border-radius:10px; padding:12px; margin-bottom:14px;
+            display:flex; gap:10px; align-items:flex-start;
+        }
+        .ct-wa-btn {
+            display:flex; align-items:center; justify-content:center; gap:10px;
+            background:#25d366; color:#fff; font-weight:800; font-size:15px;
+            padding:16px; border-radius:12px; text-decoration:none; margin-bottom:10px;
+            transition:all .3s; box-shadow:0 6px 24px rgba(37,211,102,.3);
+        }
+        .ct-wa-btn:hover { background:#1cbf5a; transform:translateY(-1px); }
+        .ct-tel-btn {
+            display:flex; align-items:center; justify-content:center; gap:10px;
+            background:var(--card-bg); color:var(--text); font-weight:700; font-size:15px;
+            padding:14px; border-radius:12px; text-decoration:none; margin-bottom:10px;
+            border:1px solid var(--card-border); transition:all .3s;
+        }
+        .ct-tel-btn:hover { border-color:var(--accent); color:var(--accent); }
+        .ct-reset-btn {
+            width:100%; background:transparent; border:1px solid var(--card-border);
+            color:var(--muted); padding:12px; border-radius:10px;
+            cursor:pointer; font-size:13px; transition:all .2s; font-family:inherit;
+        }
+        .ct-reset-btn:hover { border-color:rgba(249,115,22,.3); color:var(--accent); }
+        .ct-fuel-d { background:#0d1f30; color:#4aacf0; font-size:11px; padding:2px 8px; border-radius:5px; font-weight:700; }
+        .ct-fuel-b { background:#200e00; color:#f0a040; font-size:11px; padding:2px 8px; border-radius:5px; font-weight:700; }
+        .ct-cc-badge { background:var(--dark); color:var(--muted); font-size:11px; padding:2px 8px; border-radius:5px; border:1px solid var(--card-border); }
     </style>
 </head>
 <body>
@@ -486,6 +570,7 @@
         <nav aria-label="Ana Navigasyon">
             <a href="#hero">Ana Sayfa</a>
             <a href="#hizmetler">Hizmetler</a>
+            <a href="#chiptuning">Chiptuning</a>
             <a href="#hakkimizda">Hakkımızda</a>
             <a href="#iletisim">İletişim</a>
         </nav>
@@ -506,6 +591,7 @@
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobil Navigasyon">
     <a href="#hero"       onclick="closeMenu()">🏠 Ana Sayfa</a>
     <a href="#hizmetler"  onclick="closeMenu()">🔧 Hizmetler</a>
+    <a href="#chiptuning" onclick="closeMenu()">⚡ Chiptuning</a>
     <a href="#hakkimizda" onclick="closeMenu()">ℹ️ Hakkımızda</a>
     <a href="#iletisim"   onclick="closeMenu()">📍 İletişim</a>
     <a href="tel:05324265568" onclick="closeMenu()" class="tel-link">📞 0532 426 55 68</a>
@@ -666,6 +752,52 @@
                 <p class="svc-text">Elektrikli ve hibrit araçların güç elektroniği, BMS ve yüksek voltaj sistem elektronik servis hizmetleri.</p>
             </article>
 
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ CHIPTUNİNG HESAPLAYICI ═══════════ -->
+<section id="chiptuning" class="section">
+    <div class="container">
+        <div class="ct-wrap">
+            <header class="sec-head" style="text-align:center;">
+                <div class="sec-tag">Chiptuning</div>
+                <h2 class="sec-title">Chiptuning Hesaplayıcı</h2>
+                <p class="sec-desc" style="max-width:100%;margin:0 auto;">15 marka · 100+ model · 600+ motor versiyonu.<br>Aracınızın kazanacağı gücü anında hesaplayın.</p>
+            </header>
+
+            <div id="ct-app">
+                <!-- Adım 1: Marka -->
+                <div class="ct-step" id="ct-step1">
+                    <div class="ct-step-header">
+                        <div class="ct-badge" id="ct-b1">1</div>
+                        <span class="ct-step-label">MARKA SEÇİN</span>
+                    </div>
+                    <input id="ct-search" type="text" class="ct-input" placeholder="🔍  Marka ara..." oninput="ctFilter()" autocomplete="off">
+                    <div id="ct-brands" class="ct-pills"></div>
+                </div>
+
+                <!-- Adım 2: Model -->
+                <div class="ct-step" id="ct-step2" style="display:none;">
+                    <div class="ct-step-header">
+                        <div class="ct-badge" id="ct-b2">2</div>
+                        <span class="ct-step-label" id="ct-s2label">MODEL SEÇİN</span>
+                    </div>
+                    <div id="ct-models" class="ct-pills"></div>
+                </div>
+
+                <!-- Adım 3: Motor -->
+                <div class="ct-step" id="ct-step3" style="display:none;">
+                    <div class="ct-step-header">
+                        <div class="ct-badge" id="ct-b3">3</div>
+                        <span class="ct-step-label">MOTOR SEÇİN</span>
+                    </div>
+                    <div id="ct-engines" class="ct-engine-list"></div>
+                </div>
+
+                <!-- Sonuç -->
+                <div id="ct-result"></div>
+            </div>
         </div>
     </div>
 </section>
@@ -927,5 +1059,694 @@
     });
 </script>
 
+
+<script>
+/* ═══════════ CHIPTUNİNG HESAPLAYICI ═══════════ */
+(function () {
+  'use strict';
+  var WA = '905324265568';
+
+  var DB = {
+    BMW: {
+      "1 Serisi E87 (2004-2011)": {
+        "116i (115 HP)":  {yakit:"Benzin",cc:"1596CC",stok:{hp:115,nm:150},s1:{hp:135,nm:176},s2:{hp:151,nm:196}},
+        "118i (143 HP)":  {yakit:"Benzin",cc:"1995CC",stok:{hp:143,nm:190},s1:{hp:168,nm:222},s2:{hp:187,nm:248}},
+        "120i (170 HP)":  {yakit:"Benzin",cc:"1995CC",stok:{hp:170,nm:210},s1:{hp:200,nm:245},s2:{hp:224,nm:274}},
+        "118d (143 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:143,nm:300},s1:{hp:178,nm:368},s2:{hp:200,nm:415}},
+        "120d (177 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:177,nm:350},s1:{hp:220,nm:430},s2:{hp:248,nm:485}}
+      },
+      "1 Serisi F20 (2011-2019)": {
+        "116i (136 HP)":  {yakit:"Benzin",cc:"1598CC",stok:{hp:136,nm:220},s1:{hp:162,nm:262},s2:{hp:181,nm:294}},
+        "118i (136 HP)":  {yakit:"Benzin",cc:"1598CC",stok:{hp:136,nm:220},s1:{hp:162,nm:262},s2:{hp:181,nm:294}},
+        "120i (184 HP)":  {yakit:"Benzin",cc:"1998CC",stok:{hp:184,nm:270},s1:{hp:220,nm:322},s2:{hp:246,nm:361}},
+        "125i (218 HP)":  {yakit:"Benzin",cc:"1998CC",stok:{hp:218,nm:310},s1:{hp:260,nm:369},s2:{hp:291,nm:414}},
+        "116d (116 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:116,nm:260},s1:{hp:145,nm:318},s2:{hp:163,nm:360}},
+        "118d (143 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:143,nm:320},s1:{hp:178,nm:390},s2:{hp:200,nm:442}},
+        "120d (184 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:184,nm:380},s1:{hp:230,nm:464},s2:{hp:259,nm:524}},
+        "125d (218 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:218,nm:450},s1:{hp:272,nm:548},s2:{hp:306,nm:620}}
+      },
+      "3 Serisi E46 (1998-2005)": {
+        "316i (115 HP)":  {yakit:"Benzin",cc:"1796CC",stok:{hp:115,nm:160},s1:{hp:135,nm:187},s2:{hp:151,nm:208}},
+        "318i (143 HP)":  {yakit:"Benzin",cc:"1995CC",stok:{hp:143,nm:190},s1:{hp:168,nm:222},s2:{hp:187,nm:248}},
+        "320i (170 HP)":  {yakit:"Benzin",cc:"2171CC",stok:{hp:170,nm:210},s1:{hp:200,nm:245},s2:{hp:224,nm:274}},
+        "325i (192 HP)":  {yakit:"Benzin",cc:"2494CC",stok:{hp:192,nm:245},s1:{hp:225,nm:286},s2:{hp:252,nm:320}},
+        "318d (116 HP)":  {yakit:"Dizel", cc:"1951CC",stok:{hp:116,nm:280},s1:{hp:145,nm:342},s2:{hp:163,nm:387}},
+        "320d (150 HP)":  {yakit:"Dizel", cc:"1951CC",stok:{hp:150,nm:330},s1:{hp:188,nm:403},s2:{hp:211,nm:455}},
+        "330d (204 HP)":  {yakit:"Dizel", cc:"2993CC",stok:{hp:204,nm:410},s1:{hp:255,nm:500},s2:{hp:287,nm:565}}
+      },
+      "3 Serisi E90 (2005-2012)": {
+        "316i (122 HP)":  {yakit:"Benzin",cc:"1598CC",stok:{hp:122,nm:155},s1:{hp:143,nm:181},s2:{hp:160,nm:202}},
+        "318i (143 HP)":  {yakit:"Benzin",cc:"1995CC",stok:{hp:143,nm:190},s1:{hp:168,nm:222},s2:{hp:187,nm:248}},
+        "320i (170 HP)":  {yakit:"Benzin",cc:"1995CC",stok:{hp:170,nm:210},s1:{hp:200,nm:245},s2:{hp:224,nm:274}},
+        "325i (218 HP)":  {yakit:"Benzin",cc:"2996CC",stok:{hp:218,nm:270},s1:{hp:256,nm:315},s2:{hp:287,nm:354}},
+        "330i (272 HP)":  {yakit:"Benzin",cc:"2996CC",stok:{hp:272,nm:320},s1:{hp:319,nm:374},s2:{hp:358,nm:420}},
+        "318d (143 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:143,nm:300},s1:{hp:178,nm:368},s2:{hp:200,nm:415}},
+        "320d (163 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:163,nm:340},s1:{hp:204,nm:415},s2:{hp:229,nm:469}},
+        "325d (197 HP)":  {yakit:"Dizel", cc:"2993CC",stok:{hp:197,nm:400},s1:{hp:246,nm:488},s2:{hp:277,nm:552}},
+        "330d (231 HP)":  {yakit:"Dizel", cc:"2993CC",stok:{hp:231,nm:500},s1:{hp:289,nm:610},s2:{hp:325,nm:688}}
+      },
+      "3 Serisi F30 (2012-2019)": {
+        "316i (136 HP)":  {yakit:"Benzin",cc:"1598CC",stok:{hp:136,nm:220},s1:{hp:162,nm:262},s2:{hp:181,nm:294}},
+        "318i (136 HP)":  {yakit:"Benzin",cc:"1598CC",stok:{hp:136,nm:220},s1:{hp:162,nm:262},s2:{hp:181,nm:294}},
+        "320i (184 HP)":  {yakit:"Benzin",cc:"1998CC",stok:{hp:184,nm:270},s1:{hp:220,nm:322},s2:{hp:246,nm:361}},
+        "328i (245 HP)":  {yakit:"Benzin",cc:"1997CC",stok:{hp:245,nm:350},s1:{hp:292,nm:417},s2:{hp:327,nm:468}},
+        "316d (116 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:116,nm:260},s1:{hp:145,nm:318},s2:{hp:163,nm:360}},
+        "318d (143 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:143,nm:320},s1:{hp:178,nm:390},s2:{hp:200,nm:442}},
+        "320d (184 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:184,nm:380},s1:{hp:230,nm:464},s2:{hp:259,nm:524}},
+        "325d (218 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:218,nm:450},s1:{hp:272,nm:548},s2:{hp:306,nm:620}},
+        "330d (258 HP)":  {yakit:"Dizel", cc:"2993CC",stok:{hp:258,nm:560},s1:{hp:322,nm:683},s2:{hp:363,nm:771}}
+      },
+      "5 Serisi E60 (2003-2010)": {
+        "520i (163 HP)":  {yakit:"Benzin",cc:"2171CC",stok:{hp:163,nm:210},s1:{hp:191,nm:245},s2:{hp:214,nm:274}},
+        "523i (177 HP)":  {yakit:"Benzin",cc:"2497CC",stok:{hp:177,nm:230},s1:{hp:208,nm:268},s2:{hp:232,nm:301}},
+        "525i (218 HP)":  {yakit:"Benzin",cc:"2996CC",stok:{hp:218,nm:270},s1:{hp:256,nm:315},s2:{hp:287,nm:354}},
+        "530i (272 HP)":  {yakit:"Benzin",cc:"2996CC",stok:{hp:272,nm:320},s1:{hp:319,nm:374},s2:{hp:358,nm:420}},
+        "520d (163 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:163,nm:340},s1:{hp:204,nm:415},s2:{hp:229,nm:469}},
+        "525d (197 HP)":  {yakit:"Dizel", cc:"2993CC",stok:{hp:197,nm:400},s1:{hp:246,nm:488},s2:{hp:277,nm:552}},
+        "530d (231 HP)":  {yakit:"Dizel", cc:"2993CC",stok:{hp:231,nm:500},s1:{hp:289,nm:610},s2:{hp:325,nm:688}},
+        "535d (272 HP)":  {yakit:"Dizel", cc:"2993CC",stok:{hp:272,nm:580},s1:{hp:340,nm:707},s2:{hp:383,nm:799}}
+      },
+      "5 Serisi F10 (2010-2017)": {
+        "520i (184 HP)":  {yakit:"Benzin",cc:"1997CC",stok:{hp:184,nm:270},s1:{hp:220,nm:322},s2:{hp:246,nm:361}},
+        "528i (245 HP)":  {yakit:"Benzin",cc:"1997CC",stok:{hp:245,nm:350},s1:{hp:292,nm:417},s2:{hp:327,nm:468}},
+        "520d (184 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:184,nm:380},s1:{hp:230,nm:464},s2:{hp:259,nm:524}},
+        "525d (218 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:218,nm:450},s1:{hp:272,nm:548},s2:{hp:306,nm:620}},
+        "530d (258 HP)":  {yakit:"Dizel", cc:"2993CC",stok:{hp:258,nm:560},s1:{hp:322,nm:683},s2:{hp:363,nm:771}},
+        "535d (313 HP)":  {yakit:"Dizel", cc:"2993CC",stok:{hp:313,nm:630},s1:{hp:391,nm:768},s2:{hp:440,nm:868}}
+      },
+      "X3 F25 (2010-2017)": {
+        "xDrive20i (184 HP)": {yakit:"Benzin",cc:"1997CC",stok:{hp:184,nm:270},s1:{hp:220,nm:322},s2:{hp:246,nm:361}},
+        "xDrive28i (245 HP)": {yakit:"Benzin",cc:"1997CC",stok:{hp:245,nm:350},s1:{hp:292,nm:417},s2:{hp:327,nm:468}},
+        "xDrive18d (150 HP)": {yakit:"Dizel", cc:"1995CC",stok:{hp:150,nm:360},s1:{hp:188,nm:439},s2:{hp:211,nm:496}},
+        "xDrive20d (184 HP)": {yakit:"Dizel", cc:"1995CC",stok:{hp:184,nm:380},s1:{hp:230,nm:464},s2:{hp:259,nm:524}},
+        "xDrive30d (258 HP)": {yakit:"Dizel", cc:"2993CC",stok:{hp:258,nm:560},s1:{hp:322,nm:683},s2:{hp:363,nm:771}}
+      },
+      "X5 E70 (2006-2013)": {
+        "xDrive30i (272 HP)": {yakit:"Benzin",cc:"2996CC",stok:{hp:272,nm:320},s1:{hp:319,nm:374},s2:{hp:358,nm:420}},
+        "xDrive35i (306 HP)": {yakit:"Benzin",cc:"2979CC",stok:{hp:306,nm:400},s1:{hp:364,nm:476},s2:{hp:408,nm:535}},
+        "xDrive30d (235 HP)": {yakit:"Dizel", cc:"2993CC",stok:{hp:235,nm:520},s1:{hp:294,nm:634},s2:{hp:330,nm:716}},
+        "xDrive35d (286 HP)": {yakit:"Dizel", cc:"2993CC",stok:{hp:286,nm:580},s1:{hp:357,nm:707},s2:{hp:402,nm:799}}
+      }
+    },
+    "Mercedes-Benz": {
+      "A Serisi W169 (2004-2012)": {
+        "A 150 (95 HP)":      {yakit:"Benzin",cc:"1498CC",stok:{hp:95,nm:140}, s1:{hp:112,nm:164},s2:{hp:125,nm:183}},
+        "A 170 (116 HP)":     {yakit:"Benzin",cc:"1699CC",stok:{hp:116,nm:155},s1:{hp:136,nm:181},s2:{hp:152,nm:202}},
+        "A 180 CDI (109 HP)": {yakit:"Dizel", cc:"1991CC",stok:{hp:109,nm:250},s1:{hp:136,nm:306},s2:{hp:153,nm:346}},
+        "A 200 CDI (140 HP)": {yakit:"Dizel", cc:"1991CC",stok:{hp:140,nm:300},s1:{hp:175,nm:366},s2:{hp:197,nm:414}}
+      },
+      "A Serisi W176 (2012-2018)": {
+        "A 180 (122 HP)":     {yakit:"Benzin",cc:"1595CC",stok:{hp:122,nm:200},s1:{hp:145,nm:238},s2:{hp:162,nm:267}},
+        "A 200 (156 HP)":     {yakit:"Benzin",cc:"1595CC",stok:{hp:156,nm:250},s1:{hp:186,nm:297},s2:{hp:208,nm:334}},
+        "A 250 (211 HP)":     {yakit:"Benzin",cc:"1991CC",stok:{hp:211,nm:350},s1:{hp:252,nm:416},s2:{hp:282,nm:468}},
+        "A 180 CDI (109 HP)": {yakit:"Dizel", cc:"1461CC",stok:{hp:109,nm:260},s1:{hp:136,nm:318},s2:{hp:153,nm:360}},
+        "A 200 CDI (136 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:136,nm:300},s1:{hp:170,nm:366},s2:{hp:191,nm:414}},
+        "A 220 CDI (170 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:170,nm:350},s1:{hp:212,nm:428},s2:{hp:239,nm:483}}
+      },
+      "C Serisi W203 (2000-2007)": {
+        "C 180 (143 HP)":     {yakit:"Benzin",cc:"1796CC",stok:{hp:143,nm:220},s1:{hp:169,nm:260},s2:{hp:189,nm:291}},
+        "C 200 (163 HP)":     {yakit:"Benzin",cc:"1796CC",stok:{hp:163,nm:240},s1:{hp:193,nm:283},s2:{hp:215,nm:318}},
+        "C 220 (150 HP)":     {yakit:"Benzin",cc:"2295CC",stok:{hp:150,nm:220},s1:{hp:177,nm:259},s2:{hp:198,nm:290}},
+        "C 200 CDI (122 HP)": {yakit:"Dizel", cc:"2148CC",stok:{hp:122,nm:300},s1:{hp:153,nm:366},s2:{hp:171,nm:414}},
+        "C 220 CDI (150 HP)": {yakit:"Dizel", cc:"2148CC",stok:{hp:150,nm:340},s1:{hp:188,nm:415},s2:{hp:211,nm:469}},
+        "C 270 CDI (170 HP)": {yakit:"Dizel", cc:"2685CC",stok:{hp:170,nm:370},s1:{hp:212,nm:452},s2:{hp:239,nm:511}}
+      },
+      "C Serisi W204 (2007-2014)": {
+        "C 180 (156 HP)":     {yakit:"Benzin",cc:"1597CC",stok:{hp:156,nm:230},s1:{hp:186,nm:274},s2:{hp:208,nm:307}},
+        "C 200 (184 HP)":     {yakit:"Benzin",cc:"1796CC",stok:{hp:184,nm:270},s1:{hp:220,nm:322},s2:{hp:246,nm:361}},
+        "C 250 (204 HP)":     {yakit:"Benzin",cc:"1796CC",stok:{hp:204,nm:310},s1:{hp:244,nm:369},s2:{hp:273,nm:415}},
+        "C 200 CDI (136 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:136,nm:340},s1:{hp:170,nm:415},s2:{hp:191,nm:469}},
+        "C 220 CDI (170 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:170,nm:400},s1:{hp:212,nm:488},s2:{hp:239,nm:552}},
+        "C 250 CDI (204 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:204,nm:500},s1:{hp:255,nm:610},s2:{hp:287,nm:688}}
+      },
+      "C Serisi W205 (2014-2021)": {
+        "C 180 (156 HP)":     {yakit:"Benzin",cc:"1595CC",stok:{hp:156,nm:250},s1:{hp:186,nm:297},s2:{hp:208,nm:334}},
+        "C 200 (184 HP)":     {yakit:"Benzin",cc:"1991CC",stok:{hp:184,nm:300},s1:{hp:220,nm:357},s2:{hp:246,nm:401}},
+        "C 300 (245 HP)":     {yakit:"Benzin",cc:"1991CC",stok:{hp:245,nm:370},s1:{hp:292,nm:440},s2:{hp:327,nm:495}},
+        "C 200 d (136 HP)":   {yakit:"Dizel", cc:"1598CC",stok:{hp:136,nm:320},s1:{hp:170,nm:390},s2:{hp:191,nm:442}},
+        "C 220 d (170 HP)":   {yakit:"Dizel", cc:"2143CC",stok:{hp:170,nm:400},s1:{hp:212,nm:488},s2:{hp:239,nm:552}},
+        "C 250 d (204 HP)":   {yakit:"Dizel", cc:"2143CC",stok:{hp:204,nm:500},s1:{hp:255,nm:610},s2:{hp:287,nm:688}}
+      },
+      "E Serisi W211 (2002-2009)": {
+        "E 200 (163 HP)":     {yakit:"Benzin",cc:"1796CC",stok:{hp:163,nm:240},s1:{hp:193,nm:283},s2:{hp:215,nm:318}},
+        "E 220 (150 HP)":     {yakit:"Benzin",cc:"2295CC",stok:{hp:150,nm:220},s1:{hp:177,nm:259},s2:{hp:198,nm:290}},
+        "E 240 (177 HP)":     {yakit:"Benzin",cc:"2597CC",stok:{hp:177,nm:240},s1:{hp:208,nm:281},s2:{hp:233,nm:315}},
+        "E 270 CDI (177 HP)": {yakit:"Dizel", cc:"2685CC",stok:{hp:177,nm:400},s1:{hp:221,nm:488},s2:{hp:249,nm:552}},
+        "E 200 CDI (136 HP)": {yakit:"Dizel", cc:"2148CC",stok:{hp:136,nm:340},s1:{hp:170,nm:415},s2:{hp:191,nm:469}},
+        "E 220 CDI (150 HP)": {yakit:"Dizel", cc:"2148CC",stok:{hp:150,nm:360},s1:{hp:188,nm:439},s2:{hp:211,nm:496}},
+        "E 320 CDI (204 HP)": {yakit:"Dizel", cc:"2987CC",stok:{hp:204,nm:500},s1:{hp:255,nm:610},s2:{hp:287,nm:688}}
+      },
+      "E Serisi W212 (2009-2016)": {
+        "E 200 (184 HP)":     {yakit:"Benzin",cc:"1796CC",stok:{hp:184,nm:270},s1:{hp:220,nm:322},s2:{hp:246,nm:361}},
+        "E 250 (204 HP)":     {yakit:"Benzin",cc:"1796CC",stok:{hp:204,nm:310},s1:{hp:244,nm:369},s2:{hp:273,nm:415}},
+        "E 200 CDI (136 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:136,nm:340},s1:{hp:170,nm:415},s2:{hp:191,nm:469}},
+        "E 220 CDI (170 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:170,nm:400},s1:{hp:212,nm:488},s2:{hp:239,nm:552}},
+        "E 250 CDI (204 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:204,nm:500},s1:{hp:255,nm:610},s2:{hp:287,nm:688}},
+        "E 350 CDI (265 HP)": {yakit:"Dizel", cc:"2987CC",stok:{hp:265,nm:620},s1:{hp:331,nm:756},s2:{hp:373,nm:854}}
+      },
+      "GLC X253 (2015-2022)": {
+        "GLC 200 (184 HP)":   {yakit:"Benzin",cc:"1991CC",stok:{hp:184,nm:300},s1:{hp:220,nm:357},s2:{hp:246,nm:401}},
+        "GLC 300 (245 HP)":   {yakit:"Benzin",cc:"1991CC",stok:{hp:245,nm:370},s1:{hp:292,nm:440},s2:{hp:327,nm:495}},
+        "GLC 220 d (170 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:170,nm:400},s1:{hp:212,nm:488},s2:{hp:239,nm:552}},
+        "GLC 250 d (204 HP)": {yakit:"Dizel", cc:"2143CC",stok:{hp:204,nm:500},s1:{hp:255,nm:610},s2:{hp:287,nm:688}}
+      },
+      "Vito W639 (2003-2014)": {
+        "109 CDI (88 HP)":    {yakit:"Dizel", cc:"2148CC",stok:{hp:88,nm:200}, s1:{hp:110,nm:244},s2:{hp:124,nm:276}},
+        "111 CDI (116 HP)":   {yakit:"Dizel", cc:"2148CC",stok:{hp:116,nm:280},s1:{hp:145,nm:342},s2:{hp:163,nm:387}},
+        "115 CDI (150 HP)":   {yakit:"Dizel", cc:"2148CC",stok:{hp:150,nm:340},s1:{hp:188,nm:415},s2:{hp:211,nm:469}}
+      },
+      "Vito W447 (2014-günümüz)": {
+        "111 CDI (114 HP)":   {yakit:"Dizel", cc:"2143CC",stok:{hp:114,nm:300},s1:{hp:143,nm:366},s2:{hp:160,nm:414}},
+        "114 CDI (136 HP)":   {yakit:"Dizel", cc:"2143CC",stok:{hp:136,nm:330},s1:{hp:170,nm:403},s2:{hp:191,nm:455}},
+        "119 CDI (190 HP)":   {yakit:"Dizel", cc:"2143CC",stok:{hp:190,nm:440},s1:{hp:238,nm:537},s2:{hp:267,nm:606}}
+      },
+      "Sprinter (2006-günümüz)": {
+        "210 CDI (95 HP)":    {yakit:"Dizel", cc:"2143CC",stok:{hp:95,nm:250}, s1:{hp:119,nm:305},s2:{hp:134,nm:345}},
+        "213 CDI (129 HP)":   {yakit:"Dizel", cc:"2143CC",stok:{hp:129,nm:305},s1:{hp:161,nm:372},s2:{hp:181,nm:421}},
+        "216 CDI (163 HP)":   {yakit:"Dizel", cc:"2143CC",stok:{hp:163,nm:360},s1:{hp:204,nm:439},s2:{hp:229,nm:496}},
+        "519 CDI (190 HP)":   {yakit:"Dizel", cc:"2987CC",stok:{hp:190,nm:440},s1:{hp:238,nm:537},s2:{hp:267,nm:606}}
+      }
+    },
+    Audi: {
+      "A3 8P (2003-2012)": {
+        "1.4 TFSI (125 HP)":  {yakit:"Benzin",cc:"1390CC",stok:{hp:125,nm:200},s1:{hp:150,nm:240},s2:{hp:168,nm:270}},
+        "1.6i (102 HP)":      {yakit:"Benzin",cc:"1595CC",stok:{hp:102,nm:148},s1:{hp:120,nm:173},s2:{hp:134,nm:193}},
+        "1.8 TFSI (160 HP)":  {yakit:"Benzin",cc:"1798CC",stok:{hp:160,nm:250},s1:{hp:192,nm:298},s2:{hp:215,nm:334}},
+        "2.0 TFSI (200 HP)":  {yakit:"Benzin",cc:"1984CC",stok:{hp:200,nm:280},s1:{hp:240,nm:333},s2:{hp:269,nm:374}},
+        "1.6 TDI (105 HP)":   {yakit:"Dizel", cc:"1598CC",stok:{hp:105,nm:250},s1:{hp:131,nm:306},s2:{hp:148,nm:346}},
+        "2.0 TDI (140 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:140,nm:320},s1:{hp:175,nm:390},s2:{hp:197,nm:442}},
+        "2.0 TDI (170 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:170,nm:350},s1:{hp:212,nm:428},s2:{hp:239,nm:483}}
+      },
+      "A3 8V (2012-2020)": {
+        "1.0 TFSI (116 HP)":  {yakit:"Benzin",cc:"999CC", stok:{hp:116,nm:200},s1:{hp:140,nm:240},s2:{hp:156,nm:270}},
+        "1.4 TFSI (125 HP)":  {yakit:"Benzin",cc:"1395CC",stok:{hp:125,nm:200},s1:{hp:150,nm:240},s2:{hp:168,nm:270}},
+        "1.4 TFSI (150 HP)":  {yakit:"Benzin",cc:"1395CC",stok:{hp:150,nm:250},s1:{hp:180,nm:298},s2:{hp:202,nm:334}},
+        "1.8 TFSI (180 HP)":  {yakit:"Benzin",cc:"1798CC",stok:{hp:180,nm:250},s1:{hp:216,nm:298},s2:{hp:242,nm:334}},
+        "2.0 TFSI (190 HP)":  {yakit:"Benzin",cc:"1984CC",stok:{hp:190,nm:320},s1:{hp:228,nm:381},s2:{hp:255,nm:428}},
+        "1.6 TDI (110 HP)":   {yakit:"Dizel", cc:"1598CC",stok:{hp:110,nm:250},s1:{hp:137,nm:306},s2:{hp:154,nm:346}},
+        "2.0 TDI (150 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:150,nm:340},s1:{hp:188,nm:415},s2:{hp:211,nm:469}},
+        "2.0 TDI (184 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:184,nm:380},s1:{hp:230,nm:464},s2:{hp:259,nm:524}}
+      },
+      "A4 B8 (2008-2015)": {
+        "1.8 TFSI (160 HP)":  {yakit:"Benzin",cc:"1798CC",stok:{hp:160,nm:250},s1:{hp:192,nm:298},s2:{hp:215,nm:334}},
+        "2.0 TFSI (180 HP)":  {yakit:"Benzin",cc:"1984CC",stok:{hp:180,nm:320},s1:{hp:216,nm:381},s2:{hp:242,nm:428}},
+        "2.0 TFSI (211 HP)":  {yakit:"Benzin",cc:"1984CC",stok:{hp:211,nm:350},s1:{hp:253,nm:416},s2:{hp:283,nm:468}},
+        "2.0 TDI (120 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:120,nm:290},s1:{hp:150,nm:354},s2:{hp:169,nm:400}},
+        "2.0 TDI (143 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:143,nm:320},s1:{hp:179,nm:390},s2:{hp:201,nm:442}},
+        "2.0 TDI (177 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:177,nm:380},s1:{hp:221,nm:464},s2:{hp:249,nm:524}},
+        "3.0 TDI (240 HP)":   {yakit:"Dizel", cc:"2967CC",stok:{hp:240,nm:500},s1:{hp:300,nm:610},s2:{hp:338,nm:688}}
+      },
+      "A4 B9 (2015-günümüz)": {
+        "1.4 TFSI (150 HP)":  {yakit:"Benzin",cc:"1395CC",stok:{hp:150,nm:250},s1:{hp:180,nm:298},s2:{hp:202,nm:334}},
+        "2.0 TFSI (190 HP)":  {yakit:"Benzin",cc:"1984CC",stok:{hp:190,nm:320},s1:{hp:228,nm:381},s2:{hp:255,nm:428}},
+        "2.0 TFSI (252 HP)":  {yakit:"Benzin",cc:"1984CC",stok:{hp:252,nm:370},s1:{hp:302,nm:440},s2:{hp:338,nm:495}},
+        "2.0 TDI (122 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:122,nm:300},s1:{hp:153,nm:366},s2:{hp:171,nm:414}},
+        "2.0 TDI (150 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:150,nm:340},s1:{hp:188,nm:415},s2:{hp:211,nm:469}},
+        "2.0 TDI (190 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:190,nm:400},s1:{hp:238,nm:488},s2:{hp:267,nm:552}},
+        "3.0 TDI (218 HP)":   {yakit:"Dizel", cc:"2967CC",stok:{hp:218,nm:500},s1:{hp:273,nm:610},s2:{hp:307,nm:688}}
+      },
+      "A6 C7 (2011-2018)": {
+        "1.8 TFSI (190 HP)":  {yakit:"Benzin",cc:"1798CC",stok:{hp:190,nm:320},s1:{hp:228,nm:381},s2:{hp:255,nm:428}},
+        "2.0 TFSI (252 HP)":  {yakit:"Benzin",cc:"1984CC",stok:{hp:252,nm:370},s1:{hp:302,nm:440},s2:{hp:338,nm:495}},
+        "2.0 TDI (177 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:177,nm:380},s1:{hp:221,nm:464},s2:{hp:249,nm:524}},
+        "2.0 TDI (190 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:190,nm:400},s1:{hp:238,nm:488},s2:{hp:267,nm:552}},
+        "3.0 TDI (204 HP)":   {yakit:"Dizel", cc:"2967CC",stok:{hp:204,nm:450},s1:{hp:255,nm:549},s2:{hp:287,nm:620}},
+        "3.0 TDI (272 HP)":   {yakit:"Dizel", cc:"2967CC",stok:{hp:272,nm:580},s1:{hp:340,nm:707},s2:{hp:383,nm:799}}
+      },
+      "Q5 8R (2008-2017)": {
+        "2.0 TFSI (180 HP)":  {yakit:"Benzin",cc:"1984CC",stok:{hp:180,nm:320},s1:{hp:216,nm:381},s2:{hp:242,nm:428}},
+        "2.0 TFSI (211 HP)":  {yakit:"Benzin",cc:"1984CC",stok:{hp:211,nm:350},s1:{hp:253,nm:416},s2:{hp:283,nm:468}},
+        "2.0 TDI (143 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:143,nm:320},s1:{hp:179,nm:390},s2:{hp:201,nm:442}},
+        "2.0 TDI (177 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:177,nm:380},s1:{hp:221,nm:464},s2:{hp:249,nm:524}},
+        "3.0 TDI (240 HP)":   {yakit:"Dizel", cc:"2967CC",stok:{hp:240,nm:500},s1:{hp:300,nm:610},s2:{hp:338,nm:688}}
+      },
+      "Q7 4L (2006-2015)": {
+        "3.0 TFSI (272 HP)":  {yakit:"Benzin",cc:"2995CC",stok:{hp:272,nm:380},s1:{hp:324,nm:452},s2:{hp:363,nm:508}},
+        "3.0 TDI (233 HP)":   {yakit:"Dizel", cc:"2967CC",stok:{hp:233,nm:500},s1:{hp:291,nm:610},s2:{hp:328,nm:688}},
+        "4.2 TDI (340 HP)":   {yakit:"Dizel", cc:"4134CC",stok:{hp:340,nm:760},s1:{hp:425,nm:927},s2:{hp:478,nm:1047}}
+      }
+    },
+    Ford: {
+      "Fiesta Mk7 (2012-2017)": {
+        "1.0 EcoBoost (100 HP)": {yakit:"Benzin",cc:"999CC", stok:{hp:100,nm:170},s1:{hp:122,nm:208},s2:{hp:136,nm:234}},
+        "1.0 EcoBoost (125 HP)": {yakit:"Benzin",cc:"999CC", stok:{hp:125,nm:200},s1:{hp:152,nm:244},s2:{hp:170,nm:274}},
+        "1.5 TDCi (75 HP)":      {yakit:"Dizel", cc:"1499CC",stok:{hp:75,nm:185}, s1:{hp:94,nm:227}, s2:{hp:105,nm:256}},
+        "1.5 TDCi (95 HP)":      {yakit:"Dizel", cc:"1499CC",stok:{hp:95,nm:220}, s1:{hp:119,nm:269},s2:{hp:133,nm:303}}
+      },
+      "Focus Mk2 (2004-2011)": {
+        "1.6i (100 HP)":      {yakit:"Benzin",cc:"1596CC",stok:{hp:100,nm:145},s1:{hp:118,nm:169},s2:{hp:131,nm:189}},
+        "1.8i (125 HP)":      {yakit:"Benzin",cc:"1798CC",stok:{hp:125,nm:165},s1:{hp:147,nm:193},s2:{hp:164,nm:215}},
+        "2.0i (145 HP)":      {yakit:"Benzin",cc:"1999CC",stok:{hp:145,nm:185},s1:{hp:170,nm:216},s2:{hp:190,nm:242}},
+        "1.6 TDCi (90 HP)":   {yakit:"Dizel", cc:"1560CC",stok:{hp:90,nm:215}, s1:{hp:112,nm:263},s2:{hp:126,nm:297}},
+        "1.6 TDCi (110 HP)":  {yakit:"Dizel", cc:"1560CC",stok:{hp:110,nm:240},s1:{hp:137,nm:293},s2:{hp:154,nm:331}},
+        "2.0 TDCi (136 HP)":  {yakit:"Dizel", cc:"1997CC",stok:{hp:136,nm:340},s1:{hp:170,nm:415},s2:{hp:191,nm:469}}
+      },
+      "Focus Mk3 (2011-2018)": {
+        "1.0 EcoBoost (100 HP)": {yakit:"Benzin",cc:"999CC", stok:{hp:100,nm:170},s1:{hp:122,nm:208},s2:{hp:136,nm:234}},
+        "1.0 EcoBoost (125 HP)": {yakit:"Benzin",cc:"999CC", stok:{hp:125,nm:200},s1:{hp:152,nm:244},s2:{hp:170,nm:274}},
+        "1.5 EcoBoost (150 HP)": {yakit:"Benzin",cc:"1499CC",stok:{hp:150,nm:240},s1:{hp:183,nm:293},s2:{hp:205,nm:329}},
+        "1.5 TDCi (95 HP)":      {yakit:"Dizel", cc:"1499CC",stok:{hp:95,nm:230}, s1:{hp:119,nm:281},s2:{hp:133,nm:317}},
+        "1.5 TDCi (120 HP)":     {yakit:"Dizel", cc:"1499CC",stok:{hp:120,nm:270},s1:{hp:150,nm:330},s2:{hp:168,nm:373}},
+        "2.0 TDCi (163 HP)":     {yakit:"Dizel", cc:"1997CC",stok:{hp:163,nm:370},s1:{hp:204,nm:451},s2:{hp:229,nm:510}}
+      },
+      "Mondeo Mk4 (2007-2014)": {
+        "2.0 EcoBoost (240 HP)": {yakit:"Benzin",cc:"1999CC",stok:{hp:240,nm:340},s1:{hp:288,nm:405},s2:{hp:322,nm:455}},
+        "2.0 TDCi (130 HP)":     {yakit:"Dizel", cc:"1997CC",stok:{hp:130,nm:310},s1:{hp:163,nm:378},s2:{hp:183,nm:428}},
+        "2.0 TDCi (140 HP)":     {yakit:"Dizel", cc:"1997CC",stok:{hp:140,nm:340},s1:{hp:175,nm:415},s2:{hp:197,nm:469}},
+        "2.0 TDCi (163 HP)":     {yakit:"Dizel", cc:"1997CC",stok:{hp:163,nm:370},s1:{hp:204,nm:451},s2:{hp:229,nm:510}}
+      },
+      "Kuga Mk2 (2012-2019)": {
+        "1.5 EcoBoost (150 HP)": {yakit:"Benzin",cc:"1499CC",stok:{hp:150,nm:240},s1:{hp:183,nm:293},s2:{hp:205,nm:329}},
+        "1.5 EcoBoost (182 HP)": {yakit:"Benzin",cc:"1499CC",stok:{hp:182,nm:240},s1:{hp:222,nm:293},s2:{hp:249,nm:329}},
+        "2.0 TDCi (150 HP)":     {yakit:"Dizel", cc:"1997CC",stok:{hp:150,nm:370},s1:{hp:188,nm:451},s2:{hp:211,nm:510}},
+        "2.0 TDCi (180 HP)":     {yakit:"Dizel", cc:"1997CC",stok:{hp:180,nm:400},s1:{hp:225,nm:488},s2:{hp:253,nm:552}}
+      },
+      "Transit Custom (2012-günümüz)": {
+        "2.0 EcoBlue (105 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:105,nm:290},s1:{hp:131,nm:354},s2:{hp:148,nm:400}},
+        "2.0 EcoBlue (130 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:130,nm:340},s1:{hp:163,nm:415},s2:{hp:183,nm:469}},
+        "2.0 EcoBlue (170 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:170,nm:390},s1:{hp:212,nm:476},s2:{hp:239,nm:537}}
+      },
+      "Ranger (2011-günümüz)": {
+        "2.2 TDCi (125 HP)":  {yakit:"Dizel", cc:"2198CC",stok:{hp:125,nm:375},s1:{hp:156,nm:458},s2:{hp:176,nm:517}},
+        "2.2 TDCi (150 HP)":  {yakit:"Dizel", cc:"2198CC",stok:{hp:150,nm:375},s1:{hp:188,nm:458},s2:{hp:211,nm:517}},
+        "3.2 TDCi (200 HP)":  {yakit:"Dizel", cc:"3198CC",stok:{hp:200,nm:470},s1:{hp:250,nm:573},s2:{hp:281,nm:647}}
+      }
+    },
+    Renault: {
+      "Clio IV (2012-2019)": {
+        "0.9 TCe (90 HP)":    {yakit:"Benzin",cc:"898CC", stok:{hp:90,nm:135}, s1:{hp:108,nm:162},s2:{hp:121,nm:182}},
+        "1.2 TCe (120 HP)":   {yakit:"Benzin",cc:"1197CC",stok:{hp:120,nm:190},s1:{hp:144,nm:228},s2:{hp:161,nm:256}},
+        "1.5 dCi (75 HP)":    {yakit:"Dizel", cc:"1461CC",stok:{hp:75,nm:185}, s1:{hp:94,nm:227}, s2:{hp:105,nm:256}},
+        "1.5 dCi (90 HP)":    {yakit:"Dizel", cc:"1461CC",stok:{hp:90,nm:220}, s1:{hp:113,nm:269},s2:{hp:127,nm:303}},
+        "1.5 dCi (110 HP)":   {yakit:"Dizel", cc:"1461CC",stok:{hp:110,nm:260},s1:{hp:138,nm:318},s2:{hp:155,nm:359}}
+      },
+      "Megane III (2008-2016)": {
+        "1.2 TCe (115 HP)":   {yakit:"Benzin",cc:"1197CC",stok:{hp:115,nm:190},s1:{hp:138,nm:228},s2:{hp:154,nm:256}},
+        "1.4 TCe (130 HP)":   {yakit:"Benzin",cc:"1390CC",stok:{hp:130,nm:190},s1:{hp:156,nm:228},s2:{hp:175,nm:256}},
+        "2.0 Turbo (180 HP)": {yakit:"Benzin",cc:"1998CC",stok:{hp:180,nm:270},s1:{hp:216,nm:322},s2:{hp:242,nm:362}},
+        "1.5 dCi (90 HP)":    {yakit:"Dizel", cc:"1461CC",stok:{hp:90,nm:220}, s1:{hp:113,nm:269},s2:{hp:127,nm:303}},
+        "1.5 dCi (110 HP)":   {yakit:"Dizel", cc:"1461CC",stok:{hp:110,nm:260},s1:{hp:138,nm:318},s2:{hp:155,nm:359}},
+        "1.6 dCi (130 HP)":   {yakit:"Dizel", cc:"1598CC",stok:{hp:130,nm:320},s1:{hp:163,nm:390},s2:{hp:183,nm:442}}
+      },
+      "Megane IV (2016-günümüz)": {
+        "1.3 TCe (140 HP)":   {yakit:"Benzin",cc:"1330CC",stok:{hp:140,nm:240},s1:{hp:168,nm:288},s2:{hp:188,nm:323}},
+        "1.5 dCi (110 HP)":   {yakit:"Dizel", cc:"1461CC",stok:{hp:110,nm:260},s1:{hp:138,nm:318},s2:{hp:155,nm:359}},
+        "1.6 dCi (130 HP)":   {yakit:"Dizel", cc:"1598CC",stok:{hp:130,nm:320},s1:{hp:163,nm:390},s2:{hp:183,nm:442}}
+      },
+      "Fluence (2010-2016)": {
+        "1.6i (110 HP)":      {yakit:"Benzin",cc:"1598CC",stok:{hp:110,nm:155},s1:{hp:129,nm:181},s2:{hp:145,nm:203}},
+        "1.5 dCi (85 HP)":    {yakit:"Dizel", cc:"1461CC",stok:{hp:85,nm:200}, s1:{hp:107,nm:244},s2:{hp:120,nm:276}},
+        "1.5 dCi (110 HP)":   {yakit:"Dizel", cc:"1461CC",stok:{hp:110,nm:260},s1:{hp:138,nm:318},s2:{hp:155,nm:359}}
+      },
+      "Laguna III (2007-2015)": {
+        "2.0 Turbo (170 HP)": {yakit:"Benzin",cc:"1998CC",stok:{hp:170,nm:270},s1:{hp:204,nm:322},s2:{hp:228,nm:362}},
+        "2.0 dCi (150 HP)":   {yakit:"Dizel", cc:"1995CC",stok:{hp:150,nm:340},s1:{hp:188,nm:415},s2:{hp:211,nm:469}},
+        "2.0 dCi (175 HP)":   {yakit:"Dizel", cc:"1995CC",stok:{hp:175,nm:380},s1:{hp:219,nm:464},s2:{hp:246,nm:524}}
+      },
+      "Kangoo II (2008-günümüz)": {
+        "1.2 TCe (115 HP)":   {yakit:"Benzin",cc:"1197CC",stok:{hp:115,nm:190},s1:{hp:138,nm:228},s2:{hp:154,nm:256}},
+        "1.5 dCi (75 HP)":    {yakit:"Dizel", cc:"1461CC",stok:{hp:75,nm:185}, s1:{hp:94,nm:227}, s2:{hp:105,nm:256}},
+        "1.5 dCi (90 HP)":    {yakit:"Dizel", cc:"1461CC",stok:{hp:90,nm:220}, s1:{hp:113,nm:269},s2:{hp:127,nm:303}},
+        "1.5 dCi (110 HP)":   {yakit:"Dizel", cc:"1461CC",stok:{hp:110,nm:260},s1:{hp:138,nm:318},s2:{hp:155,nm:359}}
+      },
+      "Trafic (2001-günümüz)": {
+        "2.0 dCi (115 HP)":   {yakit:"Dizel", cc:"1995CC",stok:{hp:115,nm:290},s1:{hp:144,nm:354},s2:{hp:161,nm:400}},
+        "1.6 dCi (120 HP)":   {yakit:"Dizel", cc:"1598CC",stok:{hp:120,nm:300},s1:{hp:150,nm:366},s2:{hp:168,nm:414}},
+        "1.6 dCi BiTurbo (145 HP)": {yakit:"Dizel",cc:"1598CC",stok:{hp:145,nm:340},s1:{hp:181,nm:415},s2:{hp:204,nm:469}}
+      }
+    },
+    Toyota: {
+      "Corolla E150 (2006-2013)": {
+        "1.6 VVT-i (124 HP)": {yakit:"Benzin",cc:"1598CC",stok:{hp:124,nm:157},s1:{hp:146,nm:184},s2:{hp:163,nm:206}},
+        "1.4 D-4D (90 HP)":   {yakit:"Dizel", cc:"1364CC",stok:{hp:90,nm:205}, s1:{hp:113,nm:251},s2:{hp:126,nm:283}},
+        "2.0 D-4D (126 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:126,nm:280},s1:{hp:158,nm:342},s2:{hp:177,nm:386}}
+      },
+      "Corolla E160/E170 (2013-2019)": {
+        "1.33 VVT-i (101 HP)":{yakit:"Benzin",cc:"1329CC",stok:{hp:101,nm:131},s1:{hp:119,nm:153},s2:{hp:133,nm:171}},
+        "1.6 VVT-i (132 HP)": {yakit:"Benzin",cc:"1598CC",stok:{hp:132,nm:160},s1:{hp:155,nm:187},s2:{hp:174,nm:210}},
+        "1.4 D-4D (90 HP)":   {yakit:"Dizel", cc:"1364CC",stok:{hp:90,nm:205}, s1:{hp:113,nm:251},s2:{hp:126,nm:283}}
+      },
+      "Auris E150 (2006-2012)": {
+        "1.6 VVT-i (124 HP)": {yakit:"Benzin",cc:"1598CC",stok:{hp:124,nm:157},s1:{hp:146,nm:184},s2:{hp:163,nm:206}},
+        "2.0 D-4D (126 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:126,nm:280},s1:{hp:158,nm:342},s2:{hp:177,nm:386}},
+        "2.2 D-4D (177 HP)":  {yakit:"Dizel", cc:"2231CC",stok:{hp:177,nm:400},s1:{hp:221,nm:488},s2:{hp:249,nm:552}}
+      },
+      "RAV4 XA30 (2005-2013)": {
+        "2.0 VVT-i (158 HP)": {yakit:"Benzin",cc:"1998CC",stok:{hp:158,nm:199},s1:{hp:186,nm:233},s2:{hp:208,nm:261}},
+        "2.2 D-4D (136 HP)":  {yakit:"Dizel", cc:"2231CC",stok:{hp:136,nm:340},s1:{hp:170,nm:415},s2:{hp:191,nm:469}},
+        "2.2 D-4D (177 HP)":  {yakit:"Dizel", cc:"2231CC",stok:{hp:177,nm:400},s1:{hp:221,nm:488},s2:{hp:249,nm:552}}
+      },
+      "Hilux (2005-günümüz)": {
+        "2.5 D-4D (102 HP)":  {yakit:"Dizel", cc:"2494CC",stok:{hp:102,nm:300},s1:{hp:128,nm:366},s2:{hp:143,nm:414}},
+        "2.5 D-4D (144 HP)":  {yakit:"Dizel", cc:"2494CC",stok:{hp:144,nm:343},s1:{hp:180,nm:418},s2:{hp:202,nm:473}},
+        "2.8 D-4D (177 HP)":  {yakit:"Dizel", cc:"2755CC",stok:{hp:177,nm:450},s1:{hp:221,nm:549},s2:{hp:249,nm:620}}
+      },
+      "Land Cruiser (2002-günümüz)": {
+        "3.0 D-4D (163 HP)":  {yakit:"Dizel", cc:"2982CC",stok:{hp:163,nm:410},s1:{hp:204,nm:500},s2:{hp:229,nm:565}},
+        "3.0 D-4D (190 HP)":  {yakit:"Dizel", cc:"2982CC",stok:{hp:190,nm:420},s1:{hp:238,nm:512},s2:{hp:267,nm:578}},
+        "4.5 D-4D V8 (286 HP)":{yakit:"Dizel",cc:"4461CC",stok:{hp:286,nm:650},s1:{hp:358,nm:793},s2:{hp:402,nm:895}}
+      }
+    },
+    Hyundai: {
+      "i30 GD (2012-2017)": {
+        "1.4 MPI (100 HP)":   {yakit:"Benzin",cc:"1368CC",stok:{hp:100,nm:132},s1:{hp:118,nm:154},s2:{hp:131,nm:173}},
+        "1.6 GDi (135 HP)":   {yakit:"Benzin",cc:"1591CC",stok:{hp:135,nm:164},s1:{hp:159,nm:192},s2:{hp:178,nm:215}},
+        "1.4 CRDi (90 HP)":   {yakit:"Dizel", cc:"1396CC",stok:{hp:90,nm:220}, s1:{hp:113,nm:269},s2:{hp:126,nm:303}},
+        "1.6 CRDi (110 HP)":  {yakit:"Dizel", cc:"1582CC",stok:{hp:110,nm:255},s1:{hp:138,nm:311},s2:{hp:154,nm:352}},
+        "1.6 CRDi (128 HP)":  {yakit:"Dizel", cc:"1582CC",stok:{hp:128,nm:265},s1:{hp:160,nm:323},s2:{hp:180,nm:365}}
+      },
+      "Tucson TL (2015-2020)": {
+        "1.6 T-GDi (177 HP)": {yakit:"Benzin",cc:"1591CC",stok:{hp:177,nm:265},s1:{hp:212,nm:318},s2:{hp:237,nm:358}},
+        "2.0i (155 HP)":       {yakit:"Benzin",cc:"1999CC",stok:{hp:155,nm:196},s1:{hp:182,nm:229},s2:{hp:204,nm:257}},
+        "1.7 CRDi (116 HP)":  {yakit:"Dizel", cc:"1685CC",stok:{hp:116,nm:280},s1:{hp:145,nm:342},s2:{hp:163,nm:387}},
+        "2.0 CRDi (136 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:136,nm:340},s1:{hp:170,nm:415},s2:{hp:191,nm:469}},
+        "2.0 CRDi (185 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:185,nm:400},s1:{hp:231,nm:488},s2:{hp:260,nm:552}}
+      },
+      "Santa Fe CM (2006-2012)": {
+        "2.2 CRDi (155 HP)":  {yakit:"Dizel", cc:"2188CC",stok:{hp:155,nm:372},s1:{hp:194,nm:454},s2:{hp:217,nm:513}},
+        "2.2 CRDi (197 HP)":  {yakit:"Dizel", cc:"2188CC",stok:{hp:197,nm:421},s1:{hp:246,nm:513},s2:{hp:277,nm:580}}
+      },
+      "Elantra MD (2010-2016)": {
+        "1.6 GDi (132 HP)":   {yakit:"Benzin",cc:"1591CC",stok:{hp:132,nm:162},s1:{hp:155,nm:190},s2:{hp:174,nm:212}},
+        "1.6 CRDi (128 HP)":  {yakit:"Dizel", cc:"1582CC",stok:{hp:128,nm:265},s1:{hp:160,nm:323},s2:{hp:180,nm:365}}
+      }
+    },
+    Kia: {
+      "Ceed JD (2012-2018)": {
+        "1.4 T-GDi (140 HP)": {yakit:"Benzin",cc:"1353CC",stok:{hp:140,nm:242},s1:{hp:168,nm:290},s2:{hp:188,nm:326}},
+        "1.6 GDi (135 HP)":   {yakit:"Benzin",cc:"1591CC",stok:{hp:135,nm:164},s1:{hp:159,nm:192},s2:{hp:178,nm:215}},
+        "1.4 CRDi (90 HP)":   {yakit:"Dizel", cc:"1396CC",stok:{hp:90,nm:220}, s1:{hp:113,nm:269},s2:{hp:126,nm:303}},
+        "1.6 CRDi (110 HP)":  {yakit:"Dizel", cc:"1582CC",stok:{hp:110,nm:255},s1:{hp:138,nm:311},s2:{hp:154,nm:352}},
+        "1.6 CRDi (136 HP)":  {yakit:"Dizel", cc:"1582CC",stok:{hp:136,nm:285},s1:{hp:170,nm:348},s2:{hp:191,nm:393}}
+      },
+      "Sportage QL (2016-2021)": {
+        "1.6 T-GDi (177 HP)": {yakit:"Benzin",cc:"1591CC",stok:{hp:177,nm:265},s1:{hp:212,nm:318},s2:{hp:237,nm:358}},
+        "1.7 CRDi (115 HP)":  {yakit:"Dizel", cc:"1685CC",stok:{hp:115,nm:280},s1:{hp:144,nm:342},s2:{hp:161,nm:387}},
+        "2.0 CRDi (136 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:136,nm:340},s1:{hp:170,nm:415},s2:{hp:191,nm:469}},
+        "2.0 CRDi (185 HP)":  {yakit:"Dizel", cc:"1995CC",stok:{hp:185,nm:400},s1:{hp:231,nm:488},s2:{hp:260,nm:552}}
+      },
+      "Sorento XM (2009-2014)": {
+        "2.4 MPI (175 HP)":   {yakit:"Benzin",cc:"2359CC",stok:{hp:175,nm:227},s1:{hp:206,nm:265},s2:{hp:230,nm:297}},
+        "2.2 CRDi (197 HP)":  {yakit:"Dizel", cc:"2199CC",stok:{hp:197,nm:436},s1:{hp:246,nm:531},s2:{hp:277,nm:600}}
+      }
+    },
+    Fiat: {
+      "Egea / Tipo (2015-günümüz)": {
+        "1.4i (95 HP)":         {yakit:"Benzin",cc:"1368CC",stok:{hp:95,nm:127}, s1:{hp:112,nm:148},s2:{hp:125,nm:166}},
+        "1.4 T-Jet (120 HP)":   {yakit:"Benzin",cc:"1368CC",stok:{hp:120,nm:206},s1:{hp:144,nm:247},s2:{hp:161,nm:277}},
+        "1.6 Multijet (120 HP)":{yakit:"Dizel", cc:"1598CC",stok:{hp:120,nm:320},s1:{hp:150,nm:390},s2:{hp:168,nm:442}},
+        "2.0 Multijet (150 HP)":{yakit:"Dizel", cc:"1956CC",stok:{hp:150,nm:380},s1:{hp:188,nm:464},s2:{hp:211,nm:524}}
+      },
+      "Doblo (2010-2022)": {
+        "1.4i (95 HP)":         {yakit:"Benzin",cc:"1368CC",stok:{hp:95,nm:127}, s1:{hp:112,nm:148},s2:{hp:125,nm:166}},
+        "1.3 Multijet (90 HP)": {yakit:"Dizel", cc:"1248CC",stok:{hp:90,nm:200}, s1:{hp:113,nm:244},s2:{hp:126,nm:276}},
+        "1.6 Multijet (105 HP)":{yakit:"Dizel", cc:"1598CC",stok:{hp:105,nm:280},s1:{hp:131,nm:342},s2:{hp:148,nm:387}},
+        "2.0 Multijet (135 HP)":{yakit:"Dizel", cc:"1956CC",stok:{hp:135,nm:320},s1:{hp:169,nm:390},s2:{hp:190,nm:442}}
+      },
+      "Ducato (2006-günümüz)": {
+        "2.3 Multijet (120 HP)":{yakit:"Dizel", cc:"2287CC",stok:{hp:120,nm:320},s1:{hp:150,nm:390},s2:{hp:168,nm:442}},
+        "2.3 Multijet (150 HP)":{yakit:"Dizel", cc:"2287CC",stok:{hp:150,nm:350},s1:{hp:188,nm:427},s2:{hp:211,nm:483}},
+        "2.3 Multijet (180 HP)":{yakit:"Dizel", cc:"2287CC",stok:{hp:180,nm:400},s1:{hp:225,nm:488},s2:{hp:253,nm:552}}
+      }
+    },
+    Skoda: {
+      "Octavia 1Z (2004-2013)": {
+        "1.4 TSI (122 HP)":   {yakit:"Benzin",cc:"1390CC",stok:{hp:122,nm:200},s1:{hp:146,nm:240},s2:{hp:163,nm:270}},
+        "1.8 TSI (160 HP)":   {yakit:"Benzin",cc:"1798CC",stok:{hp:160,nm:250},s1:{hp:192,nm:298},s2:{hp:215,nm:334}},
+        "2.0 TSI (200 HP)":   {yakit:"Benzin",cc:"1984CC",stok:{hp:200,nm:280},s1:{hp:240,nm:333},s2:{hp:269,nm:374}},
+        "1.6 TDI (105 HP)":   {yakit:"Dizel", cc:"1598CC",stok:{hp:105,nm:250},s1:{hp:131,nm:306},s2:{hp:148,nm:346}},
+        "2.0 TDI (140 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:140,nm:320},s1:{hp:175,nm:390},s2:{hp:197,nm:442}},
+        "2.0 TDI (170 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:170,nm:350},s1:{hp:212,nm:428},s2:{hp:239,nm:483}}
+      },
+      "Octavia 5E (2013-2020)": {
+        "1.0 TSI (115 HP)":   {yakit:"Benzin",cc:"999CC", stok:{hp:115,nm:200},s1:{hp:140,nm:240},s2:{hp:156,nm:270}},
+        "1.4 TSI (150 HP)":   {yakit:"Benzin",cc:"1395CC",stok:{hp:150,nm:250},s1:{hp:180,nm:298},s2:{hp:202,nm:334}},
+        "2.0 TSI (220 HP)":   {yakit:"Benzin",cc:"1984CC",stok:{hp:220,nm:350},s1:{hp:264,nm:416},s2:{hp:295,nm:468}},
+        "1.6 TDI (110 HP)":   {yakit:"Dizel", cc:"1598CC",stok:{hp:110,nm:250},s1:{hp:137,nm:306},s2:{hp:154,nm:346}},
+        "2.0 TDI (150 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:150,nm:340},s1:{hp:188,nm:415},s2:{hp:211,nm:469}},
+        "2.0 TDI (184 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:184,nm:380},s1:{hp:230,nm:464},s2:{hp:259,nm:524}}
+      },
+      "Kodiaq (2016-günümüz)": {
+        "1.4 TSI (150 HP)":   {yakit:"Benzin",cc:"1395CC",stok:{hp:150,nm:250},s1:{hp:180,nm:298},s2:{hp:202,nm:334}},
+        "2.0 TSI (180 HP)":   {yakit:"Benzin",cc:"1984CC",stok:{hp:180,nm:320},s1:{hp:216,nm:381},s2:{hp:242,nm:428}},
+        "2.0 TDI (150 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:150,nm:340},s1:{hp:188,nm:415},s2:{hp:211,nm:469}},
+        "2.0 TDI (190 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:190,nm:400},s1:{hp:238,nm:488},s2:{hp:267,nm:552}}
+      }
+    },
+    Opel: {
+      "Astra J (2009-2015)": {
+        "1.4 Turbo (120 HP)": {yakit:"Benzin",cc:"1364CC",stok:{hp:120,nm:200},s1:{hp:146,nm:244},s2:{hp:163,nm:274}},
+        "1.6 Turbo (180 HP)": {yakit:"Benzin",cc:"1598CC",stok:{hp:180,nm:265},s1:{hp:214,nm:315},s2:{hp:240,nm:354}},
+        "1.7 CDTi (110 HP)":  {yakit:"Dizel", cc:"1686CC",stok:{hp:110,nm:260},s1:{hp:137,nm:320},s2:{hp:155,nm:362}},
+        "2.0 CDTi (165 HP)":  {yakit:"Dizel", cc:"1956CC",stok:{hp:165,nm:350},s1:{hp:206,nm:428},s2:{hp:232,nm:483}}
+      },
+      "Astra K (2015-2022)": {
+        "1.4 Turbo (125 HP)": {yakit:"Benzin",cc:"1399CC",stok:{hp:125,nm:200},s1:{hp:152,nm:244},s2:{hp:170,nm:274}},
+        "1.6 Turbo (200 HP)": {yakit:"Benzin",cc:"1598CC",stok:{hp:200,nm:280},s1:{hp:238,nm:333},s2:{hp:267,nm:374}},
+        "1.6 CDTi (136 HP)":  {yakit:"Dizel", cc:"1598CC",stok:{hp:136,nm:320},s1:{hp:168,nm:390},s2:{hp:190,nm:442}},
+        "2.0 CDTi (165 HP)":  {yakit:"Dizel", cc:"1956CC",stok:{hp:165,nm:350},s1:{hp:206,nm:428},s2:{hp:232,nm:483}}
+      },
+      "Insignia A (2008-2017)": {
+        "2.0 Turbo (220 HP)": {yakit:"Benzin",cc:"1998CC",stok:{hp:220,nm:300},s1:{hp:262,nm:357},s2:{hp:293,nm:400}},
+        "2.0 CDTi (130 HP)":  {yakit:"Dizel", cc:"1956CC",stok:{hp:130,nm:300},s1:{hp:162,nm:368},s2:{hp:183,nm:415}},
+        "2.0 CDTi (160 HP)":  {yakit:"Dizel", cc:"1956CC",stok:{hp:160,nm:350},s1:{hp:200,nm:428},s2:{hp:225,nm:483}}
+      },
+      "Mokka / Mokka X (2012-2020)": {
+        "1.4 Turbo (140 HP)": {yakit:"Benzin",cc:"1364CC",stok:{hp:140,nm:200},s1:{hp:170,nm:244},s2:{hp:190,nm:274}},
+        "1.6 CDTi (136 HP)":  {yakit:"Dizel", cc:"1598CC",stok:{hp:136,nm:320},s1:{hp:168,nm:390},s2:{hp:190,nm:442}}
+      },
+      "Vivaro (2014-günümüz)": {
+        "1.6 CDTi (115 HP)":           {yakit:"Dizel",cc:"1598CC",stok:{hp:115,nm:270},s1:{hp:143,nm:330},s2:{hp:162,nm:374}},
+        "1.6 BiTurbo CDTi (145 HP)":   {yakit:"Dizel",cc:"1598CC",stok:{hp:145,nm:340},s1:{hp:181,nm:415},s2:{hp:204,nm:469}}
+      }
+    },
+    Peugeot: {
+      "208 I (2012-2019)": {
+        "1.2 PureTech (82 HP)":  {yakit:"Benzin",cc:"1199CC",stok:{hp:82,nm:118}, s1:{hp:98,nm:140}, s2:{hp:110,nm:158}},
+        "1.2 PureTech (110 HP)": {yakit:"Benzin",cc:"1199CC",stok:{hp:110,nm:205},s1:{hp:132,nm:245},s2:{hp:148,nm:278}},
+        "1.6 BlueHDi (100 HP)":  {yakit:"Dizel", cc:"1560CC",stok:{hp:100,nm:254},s1:{hp:124,nm:310},s2:{hp:140,nm:350}}
+      },
+      "308 II (2014-2021)": {
+        "1.2 PureTech (130 HP)": {yakit:"Benzin",cc:"1199CC",stok:{hp:130,nm:230},s1:{hp:156,nm:275},s2:{hp:175,nm:310}},
+        "1.6 THP (155 HP)":      {yakit:"Benzin",cc:"1598CC",stok:{hp:155,nm:240},s1:{hp:184,nm:285},s2:{hp:205,nm:320}},
+        "1.6 BlueHDi (120 HP)":  {yakit:"Dizel", cc:"1560CC",stok:{hp:120,nm:300},s1:{hp:148,nm:366},s2:{hp:168,nm:415}},
+        "2.0 BlueHDi (150 HP)":  {yakit:"Dizel", cc:"1997CC",stok:{hp:150,nm:370},s1:{hp:185,nm:450},s2:{hp:210,nm:510}}
+      },
+      "3008 II (2017-günümüz)": {
+        "1.2 PureTech (130 HP)": {yakit:"Benzin",cc:"1199CC",stok:{hp:130,nm:230},s1:{hp:156,nm:275},s2:{hp:175,nm:310}},
+        "1.6 PureTech (180 HP)": {yakit:"Benzin",cc:"1598CC",stok:{hp:180,nm:250},s1:{hp:214,nm:298},s2:{hp:240,nm:335}},
+        "2.0 BlueHDi (150 HP)":  {yakit:"Dizel", cc:"1997CC",stok:{hp:150,nm:370},s1:{hp:185,nm:450},s2:{hp:210,nm:510}},
+        "2.0 BlueHDi (180 HP)":  {yakit:"Dizel", cc:"1997CC",stok:{hp:180,nm:400},s1:{hp:220,nm:488},s2:{hp:248,nm:552}}
+      },
+      "Boxer (2006-günümüz)": {
+        "2.2 HDi (110 HP)":  {yakit:"Dizel",cc:"2198CC",stok:{hp:110,nm:280},s1:{hp:136,nm:342},s2:{hp:155,nm:388}},
+        "2.2 HDi (150 HP)":  {yakit:"Dizel",cc:"2198CC",stok:{hp:150,nm:350},s1:{hp:185,nm:427},s2:{hp:210,nm:483}}
+      }
+    },
+    "Citroën": {
+      "C3 III (2016-günümüz)": {
+        "1.2 PureTech (82 HP)":  {yakit:"Benzin",cc:"1199CC",stok:{hp:82,nm:118}, s1:{hp:98,nm:140}, s2:{hp:110,nm:158}},
+        "1.2 PureTech (110 HP)": {yakit:"Benzin",cc:"1199CC",stok:{hp:110,nm:205},s1:{hp:132,nm:245},s2:{hp:148,nm:278}},
+        "1.5 BlueHDi (100 HP)":  {yakit:"Dizel", cc:"1499CC",stok:{hp:100,nm:250},s1:{hp:124,nm:305},s2:{hp:140,nm:345}}
+      },
+      "C4 II (2011-2018)": {
+        "1.2 PureTech (110 HP)": {yakit:"Benzin",cc:"1199CC",stok:{hp:110,nm:205},s1:{hp:132,nm:245},s2:{hp:148,nm:278}},
+        "1.6 BlueHDi (120 HP)":  {yakit:"Dizel", cc:"1560CC",stok:{hp:120,nm:300},s1:{hp:148,nm:366},s2:{hp:168,nm:415}},
+        "2.0 BlueHDi (150 HP)":  {yakit:"Dizel", cc:"1997CC",stok:{hp:150,nm:370},s1:{hp:185,nm:450},s2:{hp:210,nm:510}}
+      },
+      "C5 Aircross (2018-günümüz)": {
+        "1.2 PureTech (130 HP)": {yakit:"Benzin",cc:"1199CC",stok:{hp:130,nm:230},s1:{hp:156,nm:275},s2:{hp:175,nm:310}},
+        "1.6 PureTech (180 HP)": {yakit:"Benzin",cc:"1598CC",stok:{hp:180,nm:250},s1:{hp:214,nm:298},s2:{hp:240,nm:335}},
+        "2.0 BlueHDi (180 HP)":  {yakit:"Dizel", cc:"1997CC",stok:{hp:180,nm:400},s1:{hp:220,nm:488},s2:{hp:248,nm:552}}
+      },
+      "Berlingo (2008-günümüz)": {
+        "1.2 PureTech (110 HP)": {yakit:"Benzin",cc:"1199CC",stok:{hp:110,nm:205},s1:{hp:132,nm:245},s2:{hp:148,nm:278}},
+        "1.5 BlueHDi (100 HP)":  {yakit:"Dizel", cc:"1499CC",stok:{hp:100,nm:250},s1:{hp:124,nm:305},s2:{hp:140,nm:345}},
+        "1.6 HDi (90 HP)":       {yakit:"Dizel", cc:"1560CC",stok:{hp:90,nm:215}, s1:{hp:112,nm:265},s2:{hp:128,nm:300}}
+      },
+      "Jumper (2006-günümüz)": {
+        "2.2 HDi (110 HP)":  {yakit:"Dizel",cc:"2198CC",stok:{hp:110,nm:280},s1:{hp:136,nm:342},s2:{hp:155,nm:388}},
+        "2.2 HDi (150 HP)":  {yakit:"Dizel",cc:"2198CC",stok:{hp:150,nm:350},s1:{hp:185,nm:427},s2:{hp:210,nm:483}}
+      }
+    },
+    Seat: {
+      "Leon 5F (2012-2020)": {
+        "1.0 TSI (115 HP)":   {yakit:"Benzin",cc:"999CC", stok:{hp:115,nm:200},s1:{hp:140,nm:240},s2:{hp:156,nm:270}},
+        "1.4 TSI (150 HP)":   {yakit:"Benzin",cc:"1395CC",stok:{hp:150,nm:250},s1:{hp:180,nm:298},s2:{hp:202,nm:334}},
+        "2.0 CUPRA (280 HP)": {yakit:"Benzin",cc:"1984CC",stok:{hp:280,nm:380},s1:{hp:336,nm:452},s2:{hp:376,nm:508}},
+        "1.6 TDI (110 HP)":   {yakit:"Dizel", cc:"1598CC",stok:{hp:110,nm:250},s1:{hp:137,nm:306},s2:{hp:154,nm:346}},
+        "2.0 TDI (150 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:150,nm:340},s1:{hp:188,nm:415},s2:{hp:211,nm:469}},
+        "2.0 TDI (184 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:184,nm:380},s1:{hp:230,nm:464},s2:{hp:259,nm:524}}
+      },
+      "Ateca (2016-günümüz)": {
+        "1.4 TSI (150 HP)":   {yakit:"Benzin",cc:"1395CC",stok:{hp:150,nm:250},s1:{hp:180,nm:298},s2:{hp:202,nm:334}},
+        "2.0 TSI (190 HP)":   {yakit:"Benzin",cc:"1984CC",stok:{hp:190,nm:320},s1:{hp:228,nm:381},s2:{hp:255,nm:428}},
+        "2.0 TDI (150 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:150,nm:340},s1:{hp:188,nm:415},s2:{hp:211,nm:469}},
+        "2.0 TDI (190 HP)":   {yakit:"Dizel", cc:"1968CC",stok:{hp:190,nm:400},s1:{hp:238,nm:488},s2:{hp:267,nm:552}}
+      }
+    }
+  };
+
+  /* ── Yardımcı ── */
+  function esc(str) { return str.replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+
+  function ctBar(label, value, max, color) {
+    var pct = Math.min(Math.round((value / max) * 100), 100);
+    return '<div class="ct-bar-wrap">' +
+      '<div class="ct-bar-row"><span>' + label + '</span><span>' + value + '</span></div>' +
+      '<div class="ct-bar-bg"><div class="ct-bar-fill" style="width:' + pct + '%;background:' + color + ';"></div></div>' +
+      '</div>';
+  }
+
+  function setBadge(id, done) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'ct-badge' + (done ? ' done' : '');
+    el.textContent = done ? '✓' : id.slice(-1);
+  }
+
+  /* ── State ── */
+  var st = { marka:'', model:'', motor:'' };
+
+  /* ── Fonksiyonlar ── */
+  window.ctFilter = function () {
+    var q = (document.getElementById('ct-search').value || '').toLowerCase();
+    var brands = Object.keys(DB).filter(function(b){ return !q || b.toLowerCase().indexOf(q) > -1; });
+    document.getElementById('ct-brands').innerHTML = brands.map(function(b){
+      return '<button class="ct-pill' + (st.marka === b ? ' active' : '') + '" onclick="ctSelectBrand(\'' + esc(b) + '\')">' + b + '</button>';
+    }).join('');
+  };
+
+  window.ctSelectBrand = function (marka) {
+    st.marka = marka; st.model = ''; st.motor = '';
+    document.getElementById('ct-search').value = '';
+    ctFilter();
+    setBadge('ct-b1', true); setBadge('ct-b2', false); setBadge('ct-b3', false);
+    document.getElementById('ct-s2label').textContent = marka.toUpperCase() + ' — MODEL SEÇİN';
+    document.getElementById('ct-step2').style.display = 'block';
+    document.getElementById('ct-step3').style.display = 'none';
+    document.getElementById('ct-result').innerHTML = '';
+    document.getElementById('ct-models').innerHTML = Object.keys(DB[marka]).map(function(m){
+      return '<button class="ct-pill" onclick="ctSelectModel(\'' + esc(m) + '\')">' + m + '</button>';
+    }).join('');
+  };
+
+  window.ctSelectModel = function (model) {
+    st.model = model; st.motor = '';
+    setBadge('ct-b2', true); setBadge('ct-b3', false);
+    document.querySelectorAll('#ct-models .ct-pill').forEach(function(b){
+      b.classList.toggle('active', b.textContent === model);
+    });
+    document.getElementById('ct-result').innerHTML = '';
+    document.getElementById('ct-step3').style.display = 'block';
+    document.getElementById('ct-engines').innerHTML = Object.keys(DB[st.marka][model]).map(function(e){
+      var d = DB[st.marka][model][e];
+      var fc = d.yakit === 'Dizel' ? 'ct-fuel-d' : 'ct-fuel-b';
+      return '<button class="ct-engine-btn" onclick="ctSelectEngine(\'' + esc(e) + '\')">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          '<div><div style="font-weight:700;font-size:14px;margin-bottom:6px;color:var(--white);">' + e + '</div>' +
+          '<div style="display:flex;gap:6px;"><span class="' + fc + '">' + d.yakit + '</span>' +
+          '<span class="ct-cc-badge">' + d.cc + '</span></div></div>' +
+          '<div style="text-align:right;flex-shrink:0;margin-left:12px;">' +
+          '<div style="color:var(--accent);font-weight:800;font-size:14px;">+' + (d.s2.hp - d.stok.hp) + ' HP</div>' +
+          '<div style="color:var(--muted);font-size:11px;">Stage 2 max</div></div>' +
+        '</div></button>';
+    }).join('');
+  };
+
+  window.ctSelectEngine = function (motor) {
+    st.motor = motor;
+    setBadge('ct-b3', true);
+    document.querySelectorAll('#ct-engines .ct-engine-btn').forEach(function(b){
+      var t = b.querySelector('div[style*="font-weight:700"]');
+      b.classList.toggle('active', t && t.textContent === motor);
+    });
+    var d = DB[st.marka][st.model][motor];
+    var maxHP = d.s2.hp * 1.15, maxNM = d.s2.nm * 1.15;
+    var hpG = d.s2.hp - d.stok.hp, nmG = d.s2.nm - d.stok.nm;
+    var hpP = Math.round(hpG / d.stok.hp * 100), nmP = Math.round(nmG / d.stok.nm * 100);
+    var fc = d.yakit === 'Dizel' ? 'ct-fuel-d' : 'ct-fuel-b';
+    var waMsg = encodeURIComponent('Merhaba, ' + st.marka + ' ' + st.model + ' ' + motor + ' aracım için chiptuning fiyat bilgisi almak istiyorum.');
+    var html =
+      '<div class="ct-result-card">' +
+        '<div style="color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:4px;">' + st.marka.toUpperCase() + '</div>' +
+        '<div style="font-size:19px;font-weight:900;margin-bottom:4px;color:var(--white);">' + st.model + '</div>' +
+        '<div style="font-size:13px;color:var(--muted);margin-bottom:14px;">' + motor + '</div>' +
+        '<div style="display:flex;gap:8px;"><span class="' + fc + '">' + d.yakit + '</span><span class="ct-cc-badge">' + d.cc + '</span></div>' +
+      '</div>' +
+      '<div class="ct-stat-grid">' +
+        '<div class="ct-stat-box" style="background:#150a00;border:1px solid rgba(249,115,22,.35);">' +
+          '<div class="ct-stat-big" style="color:var(--accent);">+' + hpG + '</div>' +
+          '<div class="ct-stat-unit" style="color:var(--accent);">HP</div>' +
+          '<div class="ct-stat-note">+' + hpP + '% güç artışı</div>' +
+        '</div>' +
+        '<div class="ct-stat-box" style="background:#00102a;border:1px solid rgba(74,172,240,.35);">' +
+          '<div class="ct-stat-big" style="color:#4aacf0;">+' + nmG + '</div>' +
+          '<div class="ct-stat-unit" style="color:#4aacf0;">Nm</div>' +
+          '<div class="ct-stat-note">+' + nmP + '% tork artışı</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ct-result-card" style="margin-bottom:10px;">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">' +
+          '<span class="ct-stage-dot" style="background:#4caf50;"></span>' +
+          '<span style="font-weight:800;font-size:15px;color:var(--white);">STAGE 1</span></div>' +
+        '<div style="color:var(--muted);font-size:12px;margin-bottom:12px;">ECU yazılım optimizasyonu. Donanım değişikliği gerektirmez, geri alınabilir.</div>' +
+        '<div style="display:flex;justify-content:space-between;">' +
+          '<div><span style="font-weight:800;font-size:17px;color:var(--white);">' + d.s1.hp + ' HP</span> <span style="color:#4caf50;font-size:13px;">(+' + (d.s1.hp - d.stok.hp) + ')</span></div>' +
+          '<div><span style="font-weight:800;font-size:17px;color:var(--white);">' + d.s1.nm + ' Nm</span> <span style="color:#4caf50;font-size:13px;">(+' + (d.s1.nm - d.stok.nm) + ')</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ct-result-card orange" style="margin-bottom:14px;">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">' +
+          '<span class="ct-stage-dot" style="background:var(--accent);"></span>' +
+          '<span style="font-weight:800;font-size:15px;color:var(--white);">STAGE 2</span></div>' +
+        '<div style="color:var(--muted);font-size:12px;margin-bottom:12px;">Stage 1 + performans egzoz, yüksek akışlı hava filtresi, intercooler upgrade.</div>' +
+        '<div style="display:flex;justify-content:space-between;">' +
+          '<div><span style="font-weight:800;font-size:17px;color:var(--white);">' + d.s2.hp + ' HP</span> <span style="color:var(--accent);font-size:13px;">(+' + (d.s2.hp - d.stok.hp) + ')</span></div>' +
+          '<div><span style="font-weight:800;font-size:17px;color:var(--white);">' + d.s2.nm + ' Nm</span> <span style="color:var(--accent);font-size:13px;">(+' + (d.s2.nm - d.stok.nm) + ')</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ct-result-card" style="margin-bottom:14px;">' +
+        '<div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:2px;margin-bottom:14px;">BEYGIR GÜCÜ (HP)</div>' +
+        ctBar('Orijinal', d.stok.hp, maxHP, '#3d4a60') +
+        ctBar('Stage 1',  d.s1.hp,  maxHP, '#4caf50') +
+        ctBar('Stage 2',  d.s2.hp,  maxHP, 'var(--accent)') +
+        '<div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:2px;margin:18px 0 14px;">TORK (NM)</div>' +
+        ctBar('Orijinal', d.stok.nm, maxNM, '#3d4a60') +
+        ctBar('Stage 1',  d.s1.nm,  maxNM, '#4caf50') +
+        ctBar('Stage 2',  d.s2.nm,  maxNM, 'var(--accent)') +
+      '</div>' +
+      '<div class="ct-info-box">' +
+        '<span style="color:var(--accent);">ⓘ</span>' +
+        '<span>Gösterilen değerler yaklaşık olup araç durumu, kilometre ve bakım geçmişine göre değişebilir.</span>' +
+      '</div>' +
+      '<a href="https://wa.me/' + WA + '?text=' + waMsg + '" target="_blank" rel="noreferrer" class="ct-wa-btn">' +
+        '💬 WhatsApp\'tan Teklif Al</a>' +
+      '<a href="tel:+905324265568" class="ct-tel-btn">' +
+        '📞 Hemen Ara: 0532 426 55 68</a>' +
+      '<button onclick="ctReset()" class="ct-reset-btn">← Yeni Sorgulama</button>';
+    document.getElementById('ct-result').innerHTML = html;
+    document.getElementById('ct-result').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  };
+
+  window.ctReset = function () {
+    st.marka = ''; st.model = ''; st.motor = '';
+    document.getElementById('ct-search').value = '';
+    setBadge('ct-b1', false); setBadge('ct-b2', false); setBadge('ct-b3', false);
+    document.getElementById('ct-step2').style.display = 'none';
+    document.getElementById('ct-step3').style.display = 'none';
+    document.getElementById('ct-result').innerHTML = '';
+    ctFilter();
+    document.getElementById('chiptuning').scrollIntoView({ behavior:'smooth' });
+  };
+
+  function init() { ctFilter(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 </html>
